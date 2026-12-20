@@ -1,0 +1,34 @@
+# skills
+
+Personal collection of reusable [Agent Skills](https://agentskills.io) compatible with Antigravity, Claude Code, GitHub Copilot, Cursor, and other `SKILL.md`-based coding agents.
+
+## Available Skills
+
+| Skill | Description |
+| :--- | :--- |
+| [`interview-grill`](./skills/interview-grill/SKILL.md) | Converts learnings, explanations, and implementations from a coding session into a realistic technical interview that reverse-grills you one question at a time and ends with a calibrated debrief. |
+
+## Usage
+
+### Install via `skills` CLI
+```bash
+npx skills add itzsrikanth/skills
+```
+
+### Antigravity (`~/.gemini/config/skills.json`)
+Clone the repo locally and register its `skills/` directory in `~/.gemini/config/skills.json`:
+```json
+{
+  "entries": [
+    {
+      "path": "~/dev/itzsrikanth/skills/skills"
+    }
+  ]
+}
+```
+
+### GitHub Copilot / Claude Code
+Symlink individual skills into `~/.copilot/skills/` or `~/.claude/skills/`:
+```bash
+ln -s /path/to/skills/skills/interview-grill ~/.copilot/skills/interview-grill
+```

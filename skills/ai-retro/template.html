@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Retro · {{period}}</title>
+<style>
+:root{--bg:#fafaf9;--fg:#1c1917;--mut:#78716c;--card:#fff;--line:#e7e5e4;--acc:#4f46e5;--hi:#dc2626;--md:#d97706;--lo:#16a34a}
+@media(prefers-color-scheme:dark){:root{--bg:#0c0a09;--fg:#f5f5f4;--mut:#a8a29e;--card:#1c1917;--line:#292524;--acc:#818cf8}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 ui-sans-serif,system-ui,-apple-system,sans-serif}
+main{max-width:920px;margin:auto;padding:48px 24px}
+h1{font-size:30px;margin:0;letter-spacing:-.02em}
+header p{color:var(--mut);margin:4px 0 0}
+h2{font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--mut);margin:44px 0 12px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:28px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.kpi b{display:block;font-size:30px;letter-spacing:-.02em}
+.kpi span{color:var(--mut);font-size:13px}
+table{width:100%;border-collapse:collapse}
+th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;font-size:14px;vertical-align:middle}
+tr:last-child td{border-bottom:0}
+th{color:var(--mut);font-weight:500}
+.bar{height:6px;background:var(--line);border-radius:3px;margin-top:4px}
+.bar i{display:block;height:100%;background:var(--acc);border-radius:3px}
+.pill{font-size:12px;padding:2px 9px;border-radius:999px;border:1px solid currentColor;text-transform:capitalize}
+.high{color:var(--hi)}.med{color:var(--md)}.low{color:var(--lo)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:640px){.grid2{grid-template-columns:1fr}}
+ul{padding-left:18px;margin:0}li{margin:6px 0}
+code{font-size:12px;color:var(--mut)}
+.q{border-left:3px solid var(--acc);padding:2px 0 2px 12px;margin:14px 0}
+.q small{color:var(--mut)}
+footer{color:var(--mut);font-size:12px;margin-top:48px;border-top:1px solid var(--line);padding-top:16px}
+</style>
+</head>
+<body><main>
+
+<header>
+  <h1>AI Retro</h1>
+  <p>{{period}} · generated {{generated}} · baseline: {{previous_period_or_none}}</p>
+</header>
+
+<section class="kpis">
+  <div class="card kpi"><b>{{real_sessions}}</b><span>real sessions · {{excluded}} automated excluded</span></div>
+  <div class="card kpi"><b>{{own_handoff_pct}}</b><span>"Own" work handed off ({{trend_handoff}})</span></div>
+  <div class="card kpi"><b>{{long_sessions}}</b><span>Own/Co-think sessions &gt; 50 turns ({{trend_long}})</span></div>
+  <div class="card kpi"><b>{{repeated}}</b><span>repeated workflows to script ({{trend_repeated}})</span></div>
+</section>
+
+<h2>Where the time went</h2>
+<div class="card">
+  <table>
+    <thead><tr><th>Group</th><th>Sessions</th><th>Turns</th><th>Owner</th><th>Debt Risk</th></tr></thead>
+    <tbody>
+      <!-- Repeat per group, sorted descending by turns; pct = turns / max_turns * 100; risk = high | med | low -->
+      <tr>
+        <td>{{group}}</td>
+        <td>{{sessions}}</td>
+        <td>{{turns}}<div class="bar"><i style="width:{{pct}}%"></i></div></td>
+        <td>{{owner}}</td>
+        <td><span class="pill {{risk}}">{{risk}}</span></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>Comprehension debt &amp; repetition</h2>
+<div class="card">
+  <ul>
+    <!-- Repeat per finding with exact session IDs -->
+    <li><b>{{signal}}</b>: {{evidence}} <code>{{session_ids}}</code></li>
+  </ul>
+</div>
+
+<h2>Habits</h2>
+<div class="grid2">
+  <div class="card"><b class="low">Keep</b>
+    <ul><!-- Repeat quoted good habits --><li>{{good_habit}} <code>{{session_id}}</code></li></ul>
+  </div>
+  <div class="card"><b class="high">Next Cycle</b>
+    <ul>
+      <li><b>Start:</b> {{habit_start}}</li>
+      <li><b>Stop:</b> {{habit_stop}}</li>
+      <li><b>Script:</b> {{to_script}}</li>
+    </ul>
+  </div>
+</div>
+
+<h2>Pay-down self-check</h2>
+<div class="card">
+  <!-- Repeat per top debt (max 3) -->
+  <div class="q">
+    <b>{{debt_title}}</b> <code>{{session_ids}}</code>
+    <ol><li>{{question_1}}</li><li>{{question_2}}</li></ol>
+    <small>Outcome: {{answered_well | revisit: re-read / rebuild / ask owner}}</small>
+  </div>
+</div>
+
+<footer>
+  Method: {{total_sessions}} sessions in window, {{nonempty}} with turns, {{excluded}} automated excluded.
+  Classification: {{rule_hits}} by rules, {{manual_moves}} moved by hand, {{unassigned}} unassigned.
+  Confidence: {{confidence_note}}
+</footer>
+
+</main></body>
+</html>

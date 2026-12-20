@@ -10,6 +10,7 @@ Personal collection of reusable [Agent Skills](https://agentskills.io) compatibl
 | [`interview-grill`](./skills/interview-grill/SKILL.md) | Converts learnings, explanations, and implementations from a coding session into a realistic technical interview that reverse-grills you one question at a time and ends with a calibrated debrief. |
 | [`pilot-seat`](./skills/pilot-seat/SKILL.md) | Decides at the start of any non-trivial task what the human must own versus what AI can handle, enforces predict-first & command-backed verification, and closes with ownership questions. |
 | [`public-distill`](./skills/public-distill/SKILL.md) | Isolates proprietary office-work learnings into a sanitized, generic engineering problem, expands it with Staff-level trade-offs and architecture, and adapts it for public platforms with a confidentiality gate. |
+| [`repo-kickoff`](./skills/repo-kickoff/SKILL.md) | Starts a new repository without comprehension debt by requiring a human-written problem statement, `GLOSSARY.md`, an Own/Co-think/Delegate map, Day-0 ADRs, and a thin walking skeleton before scaling out code. |
 
 ## Usage
 

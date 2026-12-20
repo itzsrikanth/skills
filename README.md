@@ -7,6 +7,7 @@ Personal collection of reusable [Agent Skills](https://agentskills.io) compatibl
 | Skill | Description |
 | :--- | :--- |
 | [`interview-grill`](./skills/interview-grill/SKILL.md) | Converts learnings, explanations, and implementations from a coding session into a realistic technical interview that reverse-grills you one question at a time and ends with a calibrated debrief. |
+| [`pilot-seat`](./skills/pilot-seat/SKILL.md) | Decides at the start of any non-trivial task what the human must own versus what AI can handle, enforces predict-first & command-backed verification, and closes with ownership questions. |
 
 ## Usage
 

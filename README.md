@@ -14,7 +14,7 @@ Personal collection of reusable [Agent Skills](https://agentskills.io) compatibl
 
 ## SDLC skills
 
-Nine gate-enforcing skills covering design, build, review, release and oncall, with diagrams showing where each fits: **[SDLC.md](./SDLC.md)**.
+Nine gate-enforcing skills covering design, build, review, release and oncall, with a diagram showing where each fits: **[SDLC.md](./SDLC.md)**.
 
 | Skill | Stage |
 | :--- | :--- |

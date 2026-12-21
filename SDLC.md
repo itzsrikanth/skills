@@ -6,126 +6,64 @@ Nine skills, one per recurring situation in the software lifecycle. They share o
 
 Each skill turns that into enforced gates (STOP points, files that must exist, caps on output), not advice. Existing open-source skills are **linked, not copied**; each skill here only adds the gates on top.
 
-## How the skills fit together
+## How the skills fit across the SDLC
 
-```mermaid
-flowchart LR
-  subgraph K["1 · Kickoff"]
-    RK["repo-kickoff"]
-    RO["read-once (optional)"]
-  end
-
-  subgraph D["2 · Design"]
-    YGF["you-go-first: options, ADR"]
-    QD["query-not-answer: capacity, QPS"]
-  end
-
-  subgraph B["3 · Build"]
-    SFP["spec-first-pr: spec + tests first"]
-    ABP["agent-builder-pilot (optional): AI features"]
-  end
-
-  subgraph R["4 · Review"]
-    VFR["verdict-first-review: own PR + peers' PRs"]
-  end
-
-  subgraph L["5 · Release and ramp"]
-    QR["query-not-answer: ramp metrics"]
-  end
-
-  subgraph O["6 · Operate / oncall"]
-    OI["own-the-incident"]
-    QO["query-not-answer: logs, KQL"]
-  end
-
-  subgraph X["Any stage"]
-    STT["script-it-twice"]
-  end
-
-  subgraph P["Periodic"]
-    ENS["evidence-not-story: appraisal"]
-    AR["ai-retro (optional)"]
-  end
-
-  RK --> YGF
-  RK -.-> RO
-  RO -.-> YGF
-  YGF <--> QD
-  YGF --> SFP
-  YGF -.->|"AI feature"| ABP
-  ABP -.-> SFP
-  SFP --> VFR
-  VFR -->|"changes requested"| SFP
-  VFR -->|"merged"| QR
-  QR -->|"regression"| OI
-  OI <--> QO
-  OI -->|"permanent fix"| SFP
-  OI -->|"follow-up ADR"| YGF
-  SFP & OI & QO -->|"repeated 2nd time"| STT
-  YGF & SFP & OI -->|"evidence"| ENS
-  ENS -.-> AR
-  AR -.->|"new scripts"| STT
-
-  classDef opt stroke-dasharray:5 5,color:#888
-  class RO,ABP,AR opt
-```
-
-## Which skills run at each stage
-
-Blue = skills in this repo. Grey dashed = upstream skills they reuse.
+Blue = gate skills in this repo. Grey dashed = upstream open-source skills they pair with.
 
 ```mermaid
 flowchart TB
   subgraph S1["1 · Discover / kickoff"]
     direction TB
-    C1["repo-kickoff<br/>read-once"]
+    C1["repo-kickoff<br/>read-once (optional)"]
     O1["research · teach<br/>discernment-nudge"]
   end
   subgraph S2["2 · Design"]
     direction TB
-    C2["you-go-first<br/>query-not-answer"]
+    C2["you-go-first: options, ADR<br/>query-not-answer: capacity, QPS"]
     O2["brainstorming · grill-with-docs<br/>doc-coauthoring"]
   end
   subgraph S3["3 · Build"]
     direction TB
-    C3["spec-first-pr<br/>agent-builder-pilot"]
+    C3["spec-first-pr: spec + tests first<br/>agent-builder-pilot (optional, AI)"]
     O3["test-driven-development · tdd<br/>verification-before-completion<br/>writing-skills · skill-creator"]
   end
   subgraph S4["4 · Review"]
     direction TB
-    C4["verdict-first-review"]
+    C4["verdict-first-review: own + peers' PRs"]
     O4["srivenka-review · code-review<br/>receiving-code-review · grill-me"]
   end
   subgraph S5["5 · Release / ramp"]
     direction TB
-    C5["query-not-answer"]
+    C5["query-not-answer: ramp metrics"]
     O5["verification-before-completion"]
   end
   subgraph S6["6 · Operate / oncall"]
     direction TB
-    C6["own-the-incident<br/>query-not-answer"]
+    C6["own-the-incident<br/>query-not-answer: logs, KQL"]
     O6["systematic-debugging<br/>diagnosing-bugs"]
   end
 
-  S1 --> S2 --> S3 --> S4 --> S5 --> S6
+  S1 --> S2 --> S3 --> S4
   S4 -->|"changes requested"| S3
+  S4 -->|"merged"| S5
+  S5 -->|"regression"| S6
   S6 -->|"permanent fix"| S3
   S6 -->|"follow-up ADR"| S2
 
   subgraph X["Any stage"]
     direction LR
-    CX["script-it-twice"]
+    CX["script-it-twice<br/>pilot-seat"]
     OX["wizard · teach · grill-me · wait-what"]
   end
-  subgraph P["Every few weeks / months"]
+  subgraph P["Periodic (every few weeks / months)"]
     direction LR
-    CP["ai-retro<br/>evidence-not-story"]
+    CP["evidence-not-story: appraisal<br/>ai-retro (optional)"]
     OP["retro"]
   end
 
-  S6 -.-> P
+  S3 & S6 -.->|"repeated 2nd time"| X
+  S2 & S3 & S6 -.->|"evidence"| P
   P -.->|"habits, scripts"| X
-  X -.-> S1
 
   classDef custom fill:#eef2ff,stroke:#4f46e5,color:#1e1b4b
   classDef oss fill:#f5f5f4,stroke:#a8a29e,stroke-dasharray:4 3,color:#44403c

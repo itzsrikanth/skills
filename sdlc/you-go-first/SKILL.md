@@ -1,0 +1,39 @@
+---
+name: you-go-first
+description: Use when designing a system or feature, choosing between approaches or libraries, writing a spec, RFC or ADR, or sizing capacity.
+---
+
+# You Go First
+
+The human states the options and the preferred choice before AI weighs in. Otherwise AI anchors the design.
+
+**Reuse (load if installed, otherwise follow the link):** [brainstorming](https://github.com/obra/superpowers/tree/main/skills/brainstorming), [grill-with-docs](https://github.com/mattpocock/skills/tree/main/skills/engineering/grill-with-docs), [doc-coauthoring](https://github.com/anthropics/skills/tree/main/skills/doc-coauthoring).
+
+Keep a `decision-log.md` (or the project's ADR folder) from the first turn.
+
+## Gate 1: The user's draft comes first
+STOP before proposing anything. Ask the user to write:
+```
+Problem:
+Options (at least 2):
+Criteria (what matters, ranked):
+My preferred choice and why:
+```
+Do not respond with your own options, a recommendation or a comparison table until this is in. If the user is stuck, ask questions; do not fill the template for them.
+
+## Gate 2: AI's turn
+Only now: (a) add options the user missed, (b) argue against the user's pick as strongly as you honestly can, (c) list the assumptions the design depends on, each marked verified or unverified. Then ask the user to say what they changed their mind about, if anything.
+
+## Gate 3: Numbers need an owner
+If a number (QPS, data size, latency target, capacity, cost) is needed, search for it (docs, dashboards, code, notes) for at most 15 minutes. Log start time and each place searched. At 15 minutes without it, STOP and name the owner or team to ask, and write the question for the user to send. Proceed with a stated range marked "assumed", never a made-up point value.
+
+## Gate 4: Turn budget
+Count turns on the design. At 50, pause: the user summarises the decision so far in 5 lines. AI checks the summary against the log and points out gaps, then work continues.
+
+## Gate 5: Record the decision
+Write an ADR: context, decision, **rejected options with the reason for each**, consequences, assumptions, and open questions. The user approves the "decision" and "rejected options" wording. For domain terminology, use the local `domain-modeling` skill if available.
+
+## Red flags
+- A recommendation in the first AI message
+- A capacity number with no source or "assumed" label
+- An ADR with no rejected options

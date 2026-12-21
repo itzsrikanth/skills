@@ -1,0 +1,40 @@
+---
+name: spec-first-pr
+description: Use when asked to implement a feature or fix and open a PR, especially phrased as "implement and publish", "build this and raise a PR", or "just do it".
+---
+
+# Spec-First PR
+
+AI writes code that is cheap to verify; the human owns the spec, the tests' meaning and the "why".
+
+**Reuse (load if installed, otherwise follow the link):** [test-driven-development](https://github.com/obra/superpowers/tree/main/skills/test-driven-development), [tdd](https://github.com/mattpocock/skills/tree/main/skills/engineering/tdd), [verification-before-completion](https://github.com/obra/superpowers/tree/main/skills/verification-before-completion). The gates below sit on top of them.
+
+## Gate 1: User-written spec (refuse without it)
+If the request has no spec, reply with this and stop:
+```
+Before I implement, write three things (rough is fine):
+Goal:
+Non-goals:
+Acceptance criteria (observable, testable):
+```
+Do not infer the spec from the ticket and carry on. You may ask sharpening questions about what the user wrote. "Implement and publish" never skips this gate.
+
+## Gate 2: Predict the diff
+Ask: "Which files will change?" Record the list. After implementation, show predicted vs actual (extra files, missing files) and ask the user to explain every surprise.
+
+## Gate 3: Tests first, then stop
+Write failing tests from the acceptance criteria only. Run them and show the failure output. STOP and wait for the user to approve the tests. Reject and rewrite tests that restate the implementation (mirror the code's branches, assert on mocks that return what the code asked for, or compute the expected value with the same logic).
+
+## Gate 4: Implement and verify
+Implement the minimum to pass. Run the full relevant test command and paste its output. No "done" without it. Name any library, API or version you did not verify.
+
+## Gate 5: Three "why" questions before the PR
+Show the diff summary, then ask three "why" questions about it (design choices, a rejected alternative, a failure mode). Ask one at a time. Raise the PR only if the user answers well. If an answer is weak, explain that part and re-ask a variant. Do not open the PR on "skip" without logging "skipped by user" in the PR body.
+
+## Gate 6: PR description
+Ask the user to write the **Why** section. AI may draft **What** (changes, tests, how to verify). Do not write **Why** for them; if they ask, offer questions that help them write it.
+
+## Red flags
+- Writing code before Gate 1 and 3 are passed
+- Tests approved by AI, not the user
+- PR body with an AI-written "Why"

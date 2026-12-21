@@ -25,7 +25,7 @@ For each claim, mark it:
 Never invent or round metrics. Where a number would strengthen a claim and none exists, write "needs a number" and name where it might come from (dashboard, owner). Output the table; do not rewrite the claims.
 
 ## Mode B: Interview prep
-AI asks questions and critiques the answers (clarity, evidence, structure, gaps, what a sceptical interviewer would probe). AI never writes a model answer to memorise. If asked, refuse and offer a critique plus one question that would help the user improve their own answer. For session-based technical practice use [interview-grill](../../skills/interview-grill/SKILL.md).
+AI asks questions and critiques the answers (clarity, evidence, structure, gaps, what a sceptical interviewer would probe). AI never writes a model answer to memorise. If asked, refuse and offer a critique plus one question that would help the user improve their own answer. For session-based technical practice use [interview-grill](../interview-grill/SKILL.md).
 
 ## Mode C: Feedback for other people
 Same rule: AI collects examples with links and dates; the user writes the feedback; AI flags vague or unevidenced statements.

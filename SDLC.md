@@ -137,15 +137,15 @@ flowchart TB
 
 | Stage | You say | Skill | What you must do (gate) | You get |
 | :--- | :--- | :--- | :--- | :--- |
-| 1 Kickoff | "New repo for X" / "read this ticket" | [`repo-kickoff`](../skills/repo-kickoff/SKILL.md), [`read-once`](./read-once/SKILL.md) | Write the problem statement; AI checks its cache before re-reading | Glossary, ownership map; cited, saved summary ending in your decisions |
-| 2 Design | "Should we use A or B?" | [`you-go-first`](./you-go-first/SKILL.md) | Write options, criteria and your pick first | Counter-arguments, assumptions list, ADR with rejected options |
-| 2/5/6 Data | "How many / what's the QPS?" | [`query-not-answer`](./query-not-answer/SKILL.md) | State the expected range first | Query + result + caveats; reusable saved query |
-| 3 Build | "Implement X and open a PR" | [`spec-first-pr`](./spec-first-pr/SKILL.md) | Write goal, non-goals, criteria; approve tests; answer 3 "why"s | Tested change, predicted-vs-actual file diff, PR with your "why" |
-| 3 AI features | "Make the agent better" | [`agent-builder-pilot`](./agent-builder-pilot/SKILL.md) | Write rubric and golden cases; label 20+ traces | Changes tied to failing cases; ablation results |
-| 4 Review | "Review this PR" | [`verdict-first-review`](./verdict-first-review/SKILL.md) | Commit to a verdict and top concern first | Your verdict + at most 5 `file:line` comments |
-| 6 Oncall | "Alert firing / deploy broke" | [`own-the-incident`](./own-the-incident/SKILL.md) | Authorize mitigation; give hypothesis; write the RCA | Mitigation options with evidence; verbatim queries; incident log |
-| Any | "Set up / clean up X" (again) | [`script-it-twice`](./script-it-twice/SKILL.md) | Approve the dry-run listing | A saved, documented script |
-| Periodic | "Prep my appraisal" | [`evidence-not-story`](./evidence-not-story/SKILL.md) | Write the narrative yourself | Evidence table with links; claim check; "needs a number" gaps |
+| 1 Kickoff | "New repo for X" / "read this ticket" | [`repo-kickoff`](./skills/repo-kickoff/SKILL.md), [`read-once`](./skills/read-once/SKILL.md) | Write the problem statement; AI checks its cache before re-reading | Glossary, ownership map; cited, saved summary ending in your decisions |
+| 2 Design | "Should we use A or B?" | [`you-go-first`](./skills/you-go-first/SKILL.md) | Write options, criteria and your pick first | Counter-arguments, assumptions list, ADR with rejected options |
+| 2/5/6 Data | "How many / what's the QPS?" | [`query-not-answer`](./skills/query-not-answer/SKILL.md) | State the expected range first | Query + result + caveats; reusable saved query |
+| 3 Build | "Implement X and open a PR" | [`spec-first-pr`](./skills/spec-first-pr/SKILL.md) | Write goal, non-goals, criteria; approve tests; answer 3 "why"s | Tested change, predicted-vs-actual file diff, PR with your "why" |
+| 3 AI features | "Make the agent better" | [`agent-builder-pilot`](./skills/agent-builder-pilot/SKILL.md) | Write rubric and golden cases; label 20+ traces | Changes tied to failing cases; ablation results |
+| 4 Review | "Review this PR" | [`verdict-first-review`](./skills/verdict-first-review/SKILL.md) | Commit to a verdict and top concern first | Your verdict + at most 5 `file:line` comments |
+| 6 Oncall | "Alert firing / deploy broke" | [`own-the-incident`](./skills/own-the-incident/SKILL.md) | Authorize mitigation; give hypothesis; write the RCA | Mitigation options with evidence; verbatim queries; incident log |
+| Any | "Set up / clean up X" (again) | [`script-it-twice`](./skills/script-it-twice/SKILL.md) | Approve the dry-run listing | A saved, documented script |
+| Periodic | "Prep my appraisal" | [`evidence-not-story`](./skills/evidence-not-story/SKILL.md) | Write the narrative yourself | Evidence table with links; claim check; "needs a number" gaps |
 
 ### A feature, end to end
 
@@ -166,10 +166,10 @@ Use these upstream skills when you want to understand something rather than ship
 | Be taught a topic | [teach](https://github.com/mattpocock/skills/tree/main/skills/productivity/teach) |
 | Stress-test a plan | [grill-me](https://github.com/mattpocock/skills/tree/main/skills/productivity/grill-me) |
 | An explanation didn't land | [wait-what](https://github.com/mattpocock/skills/tree/main/skills/productivity/wait-what) |
-| Turn a learning session into interview questions | [`interview-grill`](../skills/interview-grill/SKILL.md) (this repo) |
-| Decide delegate vs own at task start | [`pilot-seat`](../skills/pilot-seat/SKILL.md) (this repo) |
+| Turn a learning session into interview questions | [`interview-grill`](./skills/interview-grill/SKILL.md) (this repo) |
+| Decide delegate vs own at task start | [`pilot-seat`](./skills/pilot-seat/SKILL.md) (this repo) |
 | Review a single session / many sources | mattpocock [retro](https://github.com/mattpocock/skills/tree/main/skills/engineering/retro), [research](https://github.com/mattpocock/skills/tree/main/skills/engineering/research) |
-| Periodic review of all sessions | [`ai-retro`](../skills/ai-retro/SKILL.md) (this repo) |
+| Periodic review of all sessions | [`ai-retro`](./skills/ai-retro/SKILL.md) (this repo) |
 
 ## Upstream skills reused
 
@@ -179,7 +179,8 @@ Use these upstream skills when you want to understand something rather than ship
 
 ## Install
 
-Skills here live under `sdlc/<name>/SKILL.md`. Register the folder:
+All skills live under `skills/<name>/SKILL.md`:
 
-- **Antigravity:** add `{ "path": "~/dev/itzsrikanth/skills/sdlc" }` to `entries` in `~/.gemini/config/skills.json`.
-- **Copilot / Claude Code:** `ln -s <repo>/sdlc/<name> ~/.copilot/skills/<name>`
+- **`skills` CLI:** `npx skills add itzsrikanth/skills`
+- **Antigravity:** add `{ "path": "~/dev/itzsrikanth/skills/skills" }` to `entries` in `~/.gemini/config/skills.json`.
+- **Copilot / Claude Code:** `ln -s <repo>/skills/<name> ~/.copilot/skills/<name>`

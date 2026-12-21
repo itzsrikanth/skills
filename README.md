@@ -14,19 +14,19 @@ Personal collection of reusable [Agent Skills](https://agentskills.io) compatibl
 
 ## SDLC skills
 
-Nine gate-enforcing skills covering design, build, review, release and oncall, with diagrams showing where each fits: **[sdlc/README.md](./sdlc/README.md)**.
+Nine gate-enforcing skills covering design, build, review, release and oncall, with diagrams showing where each fits: **[SDLC.md](./SDLC.md)**.
 
 | Skill | Stage |
 | :--- | :--- |
-| [`you-go-first`](./sdlc/you-go-first/SKILL.md) | Design, specs, ADRs |
-| [`query-not-answer`](./sdlc/query-not-answer/SKILL.md) | Data lookups at any stage |
-| [`spec-first-pr`](./sdlc/spec-first-pr/SKILL.md) | Implementing PRs |
-| [`agent-builder-pilot`](./sdlc/agent-builder-pilot/SKILL.md) | Building agents, prompts, skills |
-| [`verdict-first-review`](./sdlc/verdict-first-review/SKILL.md) | Reviews |
-| [`own-the-incident`](./sdlc/own-the-incident/SKILL.md) | Oncall, incidents, deploys |
-| [`read-once`](./sdlc/read-once/SKILL.md) | Reading and summarising |
-| [`script-it-twice`](./sdlc/script-it-twice/SKILL.md) | Tooling and environment |
-| [`evidence-not-story`](./sdlc/evidence-not-story/SKILL.md) | Appraisals, interviews, people |
+| [`you-go-first`](./skills/you-go-first/SKILL.md) | Design, specs, ADRs |
+| [`query-not-answer`](./skills/query-not-answer/SKILL.md) | Data lookups at any stage |
+| [`spec-first-pr`](./skills/spec-first-pr/SKILL.md) | Implementing PRs |
+| [`agent-builder-pilot`](./skills/agent-builder-pilot/SKILL.md) | Building agents, prompts, skills |
+| [`verdict-first-review`](./skills/verdict-first-review/SKILL.md) | Reviews |
+| [`own-the-incident`](./skills/own-the-incident/SKILL.md) | Oncall, incidents, deploys |
+| [`read-once`](./skills/read-once/SKILL.md) | Reading and summarising |
+| [`script-it-twice`](./skills/script-it-twice/SKILL.md) | Tooling and environment |
+| [`evidence-not-story`](./skills/evidence-not-story/SKILL.md) | Appraisals, interviews, people |
 
 ## Usage
 

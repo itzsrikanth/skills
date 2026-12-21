@@ -171,11 +171,53 @@ Use these upstream skills when you want to understand something rather than ship
 | Review a single session / many sources | mattpocock [retro](https://github.com/mattpocock/skills/tree/main/skills/engineering/retro), [research](https://github.com/mattpocock/skills/tree/main/skills/engineering/research) |
 | Periodic review of all sessions | [`ai-retro`](./skills/ai-retro/SKILL.md) (this repo) |
 
-## Upstream skills reused
+## Open-source skills worth using (by stage)
 
-- [obra/superpowers](https://github.com/obra/superpowers/tree/main/skills): systematic-debugging, test-driven-development, verification-before-completion, writing-skills, brainstorming, receiving-code-review
-- [mattpocock/skills](https://github.com/mattpocock/skills/tree/main/skills): diagnosing-bugs, tdd, wizard, research, grill-with-docs, code-review
-- [anthropics/skills](https://github.com/anthropics/skills/tree/main/skills): skill-creator, discernment-nudge, doc-coauthoring
+The skills in this repo are thin human-in-the-loop gates built to sit *on top of* a much richer open-source ecosystem. Even if you don't use our gates, these upstream skills are worth installing directly:
+
+### Discover, design & architecture
+| Skill | Repo | What it's great for |
+| :--- | :--- | :--- |
+| [research](https://github.com/mattpocock/skills/tree/main/skills/engineering/research) | mattpocock/skills | Multi-source codebase and document research |
+| [discernment-nudge](https://github.com/anthropics/skills/tree/main/skills/discernment-nudge) | anthropics/skills | Judging what is trustworthy vs. assumed in docs and claims |
+| [domain-modeling](https://github.com/mattpocock/skills/tree/main/skills/engineering/domain-modeling) | mattpocock/skills | Building a shared glossary and domain language |
+| [codebase-design](https://github.com/mattpocock/skills/tree/main/skills/engineering/codebase-design) | mattpocock/skills | Designing deep modules with clean seams |
+| [improve-codebase-architecture](https://github.com/mattpocock/skills/tree/main/skills/engineering/improve-codebase-architecture) | mattpocock/skills | Finding architectural deepening opportunities in existing code |
+| [brainstorming](https://github.com/obra/superpowers/tree/main/skills/brainstorming) | obra/superpowers | Exploring problem space and options before locking a design |
+| [grill-with-docs](https://github.com/mattpocock/skills/tree/main/skills/engineering/grill-with-docs) | mattpocock/skills | Pressure-testing a design against your repo's real docs and code |
+| [doc-coauthoring](https://github.com/anthropics/skills/tree/main/skills/doc-coauthoring) | anthropics/skills | Structured co-authoring for RFCs, specs, and design docs |
+| [interview-me](https://github.com/addyosmani/agent-skills/tree/main/skills/interview-me) | addyosmani/agent-skills | Unpacking underspecified requirements one question at a time |
+
+### Build, test & ship
+| Skill | Repo | What it's great for |
+| :--- | :--- | :--- |
+| [writing-plans](https://github.com/obra/superpowers/tree/main/skills/writing-plans) / [executing-plans](https://github.com/obra/superpowers/tree/main/skills/executing-plans) | obra/superpowers | Breaking a design into checkable implementation steps |
+| [test-driven-development](https://github.com/obra/superpowers/tree/main/skills/test-driven-development) | obra/superpowers | Strict red-green-refactor TDD loop |
+| [tdd](https://github.com/mattpocock/skills/tree/main/skills/engineering/tdd) | mattpocock/skills | Behavior-first TDD focused on contracts over implementation |
+| [verification-before-completion](https://github.com/obra/superpowers/tree/main/skills/verification-before-completion) | obra/superpowers | Refusing to claim "done" without fresh command output |
+| [webapp-testing](https://github.com/anthropics/skills/tree/main/skills/webapp-testing) | anthropics/skills | Verifying web apps with real browser runs |
+| [using-git-worktrees](https://github.com/obra/superpowers/tree/main/skills/using-git-worktrees) / [finishing-a-development-branch](https://github.com/obra/superpowers/tree/main/skills/finishing-a-development-branch) | obra/superpowers | Isolated branches and clean merge/PR wrap-up |
+| [writing-skills](https://github.com/obra/superpowers/tree/main/skills/writing-skills) | obra/superpowers | TDD and pressure-testing for authoring agent skills |
+| [skill-creator](https://github.com/anthropics/skills/tree/main/skills/skill-creator) | anthropics/skills | Packaging, evaluating, and iterating on skills |
+
+### Review, debug & operate
+| Skill | Repo | What it's great for |
+| :--- | :--- | :--- |
+| [code-review](https://github.com/mattpocock/skills/tree/main/skills/engineering/code-review) | mattpocock/skills | Structured PR review |
+| [requesting-code-review](https://github.com/obra/superpowers/tree/main/skills/requesting-code-review) / [receiving-code-review](https://github.com/obra/superpowers/tree/main/skills/receiving-code-review) | obra/superpowers | Pre-review prep and responding critically (not blindly) to review comments |
+| [systematic-debugging](https://github.com/obra/superpowers/tree/main/skills/systematic-debugging) | obra/superpowers | Disciplined root-cause debugging instead of shotgun patching |
+| [diagnosing-bugs](https://github.com/mattpocock/skills/tree/main/skills/engineering/diagnosing-bugs) | mattpocock/skills | Reproducing and isolating bugs before touching code |
+| [wizard](https://github.com/mattpocock/skills/tree/main/skills/engineering/wizard) | mattpocock/skills | Generating interactive bash wizards for human-only setup/ops steps |
+
+### Learn, quiz & reflect
+| Skill | Repo | What it's great for |
+| :--- | :--- | :--- |
+| [teach](https://github.com/mattpocock/skills/tree/main/skills/productivity/teach) | mattpocock/skills | Guided teaching on an unfamiliar topic |
+| [grill-me](https://github.com/mattpocock/skills/tree/main/skills/productivity/grill-me) | mattpocock/skills | Relentless Socratic grilling on a plan, idea, or decision |
+| [wait-what](https://github.com/mattpocock/skills/tree/main/skills/productivity/wait-what) | mattpocock/skills | Pausing to unpack when an explanation didn't land |
+| [socratic-tutor](https://github.com/janestreet/agent_skills) | janestreet/agent_skills | Strict Socratic tutoring with a 0–5 skill map and spaced reviews |
+| [socratic-skills (`quiz-me`)](https://github.com/rodbv/socratic-skills) | rodbv/socratic-skills | Quizzing yourself on a diff, spec, or plan before committing |
+| [retro](https://github.com/mattpocock/skills/tree/main/skills/engineering/retro) | mattpocock/skills | Single-session retrospective |
 
 ## Install
 

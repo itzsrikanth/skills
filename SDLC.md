@@ -30,7 +30,7 @@ flowchart TB
   subgraph S4["4 · Review"]
     direction TB
     C4["verdict-first-review: own + peers' PRs"]
-    O4["srivenka-review · code-review<br/>receiving-code-review · grill-me"]
+    O4["code-review · receiving-code-review<br/>grill-me"]
   end
   subgraph S5["5 · Release / ramp"]
     direction TB

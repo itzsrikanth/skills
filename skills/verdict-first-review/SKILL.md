@@ -7,7 +7,7 @@ description: Use when reviewing a pull request or diff, your own or someone else
 
 The reviewer's judgment is the product. AI findings come after the human has committed to a verdict.
 
-**Reuse (load if installed, otherwise follow the link):** `srivenka-review` (local personal skill) for first-principles questioning of each change, [code-review](https://github.com/mattpocock/skills/tree/main/skills/engineering/code-review), and [receiving-code-review](https://github.com/obra/superpowers/tree/main/skills/receiving-code-review) when the user is responding to comments on their own PR.
+**Reuse (load if installed, otherwise follow the link):** [code-review](https://github.com/mattpocock/skills/tree/main/skills/engineering/code-review), and [receiving-code-review](https://github.com/obra/superpowers/tree/main/skills/receiving-code-review) when the user is responding to comments on their own PR.
 
 Read-only by default. Never post comments to the PR; propose them in chat.
 

@@ -157,20 +157,6 @@ flowchart TB
 6. **Oncall:** a regression pages you; `own-the-incident` mitigates first, then makes you commit to a hypothesis before any query. The permanent fix loops back to step 3.
 7. **Anywhere:** the second time you run the same setup or query, `script-it-twice` makes it a script.
 
-## Learning is already covered
-
-Use these upstream skills when you want to understand something rather than ship it; no new skill needed:
-
-| Need | Skill |
-| :--- | :--- |
-| Be taught a topic | [teach](https://github.com/mattpocock/skills/tree/main/skills/productivity/teach) |
-| Stress-test a plan | [grill-me](https://github.com/mattpocock/skills/tree/main/skills/productivity/grill-me) |
-| An explanation didn't land | [wait-what](https://github.com/mattpocock/skills/tree/main/skills/productivity/wait-what) |
-| Turn a learning session into interview questions | [`interview-grill`](./skills/interview-grill/SKILL.md) (this repo) |
-| Decide delegate vs own at task start | [`pilot-seat`](./skills/pilot-seat/SKILL.md) (this repo) |
-| Review a single session / many sources | mattpocock [retro](https://github.com/mattpocock/skills/tree/main/skills/engineering/retro), [research](https://github.com/mattpocock/skills/tree/main/skills/engineering/research) |
-| Periodic review of all sessions | [`ai-retro`](./skills/ai-retro/SKILL.md) (this repo) |
-
 ## Open-source skills worth using (by stage)
 
 The skills in this repo are thin human-in-the-loop gates built to sit *on top of* a much richer open-source ecosystem. Even if you don't use our gates, these upstream skills are worth installing directly:
@@ -210,6 +196,9 @@ The skills in this repo are thin human-in-the-loop gates built to sit *on top of
 | [wizard](https://github.com/mattpocock/skills/tree/main/skills/engineering/wizard) | mattpocock/skills | Generating interactive bash wizards for human-only setup/ops steps |
 
 ### Learn, quiz & reflect
+
+Learning is well covered by upstream skills—no new learning gate was needed here. Pair them with [`pilot-seat`](./skills/pilot-seat/SKILL.md) (delegate vs. own at task start), [`interview-grill`](./skills/interview-grill/SKILL.md) (turn a learning session into interview questions), and [`ai-retro`](./skills/ai-retro/SKILL.md) (periodic review across all sessions) from this repo.
+
 | Skill | Repo | What it's great for |
 | :--- | :--- | :--- |
 | [teach](https://github.com/mattpocock/skills/tree/main/skills/productivity/teach) | mattpocock/skills | Guided teaching on an unfamiliar topic |

@@ -172,6 +172,14 @@ Learning is well covered by upstream skills—no new learning gate was needed he
 | [socratic-skills (`quiz-me`)](https://github.com/rodbv/socratic-skills) | rodbv/socratic-skills | Quizzing yourself on a diff, spec, or plan before committing |
 | [retro](https://github.com/mattpocock/skills/tree/main/skills/engineering/retro) | mattpocock/skills | Single-session retrospective |
 
+## Why artifacts & gates? (Research)
+
+This workflow is not just preference—empirical evidence shows that long, unmanaged multi-turn sessions degrade both AI accuracy and human judgment:
+
+- **Laban et al. (Microsoft / Salesforce Research, 2025), [*LLMs Get Lost in Multi-Turn Conversation*](https://arxiv.org/abs/2505.06120):** Across coding and reasoning tasks, LLM accuracy drops ~39% in multi-turn chats vs. consolidated specs; once a model locks onto a wrong early assumption, unreliability spikes (+112%) and it rarely recovers.
+- **Chroma Research (2025), [*Context Rot*](https://research.trychroma.com/context-rot):** Even on frontier models, accuracy degrades non-uniformly as context length and distractor noise (stale logs, dead-end attempts) accumulate.
+- **Anthropic Engineering (2025), *Effective Context Engineering for AI Agents* & *Effective Harnesses for Long-Running Agents* ([anthropic.com/engineering](https://www.anthropic.com/engineering)):** Recommends tearing down long sessions and handing off structured workspace artifacts (specs, progress logs, git commits) across fresh context windows rather than carrying bloated chat transcripts.
+
 ## Install
 
 All skills live under `skills/<name>/SKILL.md`:

@@ -19,8 +19,8 @@ Acceptance criteria (observable, testable):
 ```
 Do not infer the spec from the ticket and carry on. You may ask sharpening questions about what the user wrote. "Implement and publish" never skips this gate.
 
-## Gate 2: Predict the diff
-Ask: "Which files will change?" Record the list. After implementation, show predicted vs actual (extra files, missing files) and ask the user to explain every surprise.
+## Gate 2: Predict the diff & cap blast radius
+Ask: "Which files will change?" Record the list. If the predicted change crosses ~5–7 files or ~400 lines across unrelated layers, STOP and split it into stackable, independently testable vertical slices before writing tests. After implementation, show predicted vs actual (extra files, missing files) and ask the user to explain every surprise.
 
 ## Gate 3: Tests first, then stop
 Write failing tests from the acceptance criteria only. Run them and show the failure output. STOP and wait for the user to approve the tests. Reject and rewrite tests that restate the implementation (mirror the code's branches, assert on mocks that return what the code asked for, or compute the expected value with the same logic).
@@ -36,5 +36,6 @@ Ask the user to write the **Why** section. AI may draft **What** (changes, tests
 
 ## Red flags
 - Writing code before Gate 1 and 3 are passed
+- Shipping a 15-file PR instead of splitting into vertical slices
 - Tests approved by AI, not the user
 - PR body with an AI-written "Why"

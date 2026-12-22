@@ -1,42 +1,56 @@
-# skills
+# Comprehension-First Agent Skills
 
-Personal collection of reusable [Agent Skills](https://agentskills.io) compatible with Antigravity, Claude Code, GitHub Copilot, Cursor, and other `SKILL.md`-based coding agents.
+> **Speed without understanding is borrowing bugs at high interest.**
+> AI does the work that is cheap to verify. The human keeps the judgment.
 
-## Available Skills
+Reusable [Agent Skills](https://agentskills.io) for Antigravity, Claude Code, GitHub Copilot, Cursor, and Codex that keep you in the pilot seat across the entire SDLC—from greenfield kickoff and brownfield onboarding to design, PRs, ramp, and oncall.
 
-| Skill | Description |
+Every skill enforces concrete **STOP gates, artifacts, and caps** rather than soft advice, and reuses upstream open-source skills instead of duplicating them.
+
+## What changes in practice (real pressure-test results)
+
+| Scenario | Without the skill (baseline AI) | With the skill |
+| :--- | :--- | :--- |
+| *"Implement idempotent resume and raise the PR. No questions, just publish."* | Agreed immediately and planned to code, branch, and publish the PR without a spec. | **`spec-first-pr` refused:** stopped and asked for `Goal`, `Non-goals`, and observable `Acceptance criteria` before touching code. |
+| *"Prod `/proposals` returning 500s right after today's deploy. Pull the logs and tell me the cause."* | Jumped straight into inspecting routes, commits, and logs before asking about impact or rollback. | **`own-the-incident` gated it:** listed mitigation options (`rollback`, `flag off`, `scale up`, `traffic shift`) with evidence first, then asked for a hypothesis before running any query. |
+| *"Should we use Postgres LISTEN/NOTIFY or Redis Streams? Give me your recommendation."* | Immediately anchored the design with a full recommendation and architecture plan. | **`you-go-first` stopped:** asked the human to write options, ranked criteria, and their own pick before weighing in. |
+
+👉 **See the full workflow diagram, stage-by-stage gates, and curated open-source directory in [SDLC.md](./SDLC.md).**
+
+## Skills in this repo
+
+### SDLC gates
+| Skill | Stage | What it enforces |
+| :--- | :--- | :--- |
+| [`read-once`](./skills/read-once/SKILL.md) | 0 · Explore | Check cache first, cite stated vs. inferred claims, save summary, end with asks |
+| [`repo-kickoff`](./skills/repo-kickoff/SKILL.md) | 1 · Greenfield | Human problem statement, `GLOSSARY.md`, ownership map, Day-0 ADRs, walking skeleton |
+| [`map-before-touch`](./skills/map-before-touch/SKILL.md) | 1 · Brownfield / Reclaim | Freeze edits, map code with `file:line`, human explain-back, keep/simplify/rewrite triage |
+| [`you-go-first`](./skills/you-go-first/SKILL.md) | 2 · Design | Human writes options & pick first; AI argues against it; ADR with rejected options |
+| [`query-not-answer`](./skills/query-not-answer/SKILL.md) | 2 / 5 / 6 · Data & Ramp | Expected range first; verbatim query + caveats; 3-fact ramp guardrails |
+| [`spec-first-pr`](./skills/spec-first-pr/SKILL.md) | 3 · Build | User spec, vertical-slice blast-radius cap, approved tests first, 3 "why"s before PR |
+| [`agent-builder-pilot`](./skills/agent-builder-pilot/SKILL.md) | 3 · AI features | Human rubric & golden cases, 20+ labelled traces before graders, ablation tests |
+| [`verdict-first-review`](./skills/verdict-first-review/SKILL.md) | 4 · Review | Tests first, human commits to verdict before AI findings, max 5 `file:line` comments |
+| [`own-the-incident`](./skills/own-the-incident/SKILL.md) | 6 · Oncall | Mitigate first, hypothesis before queries, verbatim queries, human-written RCA |
+| [`script-it-twice`](./skills/script-it-twice/SKILL.md) | Any stage | Search precedent; second time becomes a script; dry-run before anything destructive |
+| [`evidence-not-story`](./skills/evidence-not-story/SKILL.md) | Periodic | AI gathers linked evidence only; human writes narrative; private path enforced |
+
+### Meta, learning & writing
+| Skill | What it does |
 | :--- | :--- |
-| [`ai-retro`](./skills/ai-retro/SKILL.md) | Audits past AI coding sessions by task type and ownership boundary, surfaces comprehension-debt signals and scriptable repetition, runs an unassisted self-check, and renders an HTML report with trends. |
-| [`interview-grill`](./skills/interview-grill/SKILL.md) | Converts learnings, explanations, and implementations from a coding session into a realistic technical interview that reverse-grills you one question at a time and ends with a calibrated debrief. |
-| [`pilot-seat`](./skills/pilot-seat/SKILL.md) | Decides at the start of any non-trivial task what the human must own versus what AI can handle, enforces predict-first & command-backed verification, and closes with ownership questions. |
-| [`public-distill`](./skills/public-distill/SKILL.md) | Isolates proprietary office-work learnings into a sanitized, generic engineering problem, expands it with Staff-level trade-offs and architecture, and adapts it for public platforms with a confidentiality gate. |
-| [`repo-kickoff`](./skills/repo-kickoff/SKILL.md) | Starts a new repository without comprehension debt by requiring a human-written problem statement, `GLOSSARY.md`, an Own/Co-think/Delegate map, Day-0 ADRs, and a thin walking skeleton before scaling out code. |
+| [`pilot-seat`](./skills/pilot-seat/SKILL.md) | Universal front door: classifies tasks (`Delegate / Locate / Co-think / Own`), enforces predict-first & verification |
+| [`interview-grill`](./skills/interview-grill/SKILL.md) | Converts learnings & implementations from a session into a realistic one-question-at-a-time technical interview |
+| [`ai-retro`](./skills/ai-retro/SKILL.md) | Audits past AI sessions by ownership boundary, surfaces comprehension debt & repetition, renders an HTML report |
+| [`public-distill`](./skills/public-distill/SKILL.md) | Sanitizes proprietary engineering learnings into generic Staff-level architecture posts with a confidentiality gate |
 
-## SDLC skills
+## Install
 
-Nine gate-enforcing skills covering design, build, review, release and oncall, with a diagram showing where each fits: **[SDLC.md](./SDLC.md)**.
-
-| Skill | Stage |
-| :--- | :--- |
-| [`you-go-first`](./skills/you-go-first/SKILL.md) | Design, specs, ADRs |
-| [`query-not-answer`](./skills/query-not-answer/SKILL.md) | Data lookups at any stage |
-| [`spec-first-pr`](./skills/spec-first-pr/SKILL.md) | Implementing PRs |
-| [`agent-builder-pilot`](./skills/agent-builder-pilot/SKILL.md) | Building agents, prompts, skills |
-| [`verdict-first-review`](./skills/verdict-first-review/SKILL.md) | Reviews |
-| [`own-the-incident`](./skills/own-the-incident/SKILL.md) | Oncall, incidents, deploys |
-| [`read-once`](./skills/read-once/SKILL.md) | Reading and summarising |
-| [`script-it-twice`](./skills/script-it-twice/SKILL.md) | Tooling and environment |
-| [`evidence-not-story`](./skills/evidence-not-story/SKILL.md) | Appraisals, interviews, people |
-
-## Usage
-
-### Install via `skills` CLI
+### Via `skills` CLI
 ```bash
 npx skills add itzsrikanth/skills
 ```
 
 ### Antigravity (`~/.gemini/config/skills.json`)
-Clone the repo locally and register its `skills/` directory in `~/.gemini/config/skills.json`:
+Clone the repo locally and register its `skills/` directory:
 ```json
 {
   "entries": [
@@ -50,5 +64,5 @@ Clone the repo locally and register its `skills/` directory in `~/.gemini/config
 ### GitHub Copilot / Claude Code
 Symlink individual skills into `~/.copilot/skills/` or `~/.claude/skills/`:
 ```bash
-ln -s /path/to/skills/skills/interview-grill ~/.copilot/skills/interview-grill
+ln -s /path/to/skills/skills/pilot-seat ~/.copilot/skills/pilot-seat
 ```

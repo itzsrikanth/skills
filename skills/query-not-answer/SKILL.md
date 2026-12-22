@@ -7,7 +7,7 @@ description: Use when asked a data question that needs a query (metrics, ramp or
 
 A number without its query is an opinion. The human states what they expect, so surprises get noticed.
 
-**Reuse for execution:** local `darwin-cli` skill for Trino/Spark/Kusto at LinkedIn, or whichever query skill or CLI the project provides. This skill governs how results are produced and reported, not how queries are executed.
+**Reuse for execution:** whichever local SQL, Trino, Spark, Kusto, or warehouse query skill/CLI the project provides. This skill governs how results are produced and reported, not how queries are executed.
 
 Working queries are kept in `queries/` (a shared file or folder the team can see, default `queries/README.md` plus `.sql`/`.kql` files). One entry per query: question, query, last-run date, caveats.
 
@@ -34,6 +34,14 @@ If the result is outside the expected range, do not report it as the answer. Fir
 
 ## Step 5: Save
 Append the working query with its caveats to `queries/` and show the path.
+
+## Ramp guardrails (when checking a rollout or experiment)
+Before increasing traffic (e.g., 1% → 10% → 50% → 100%), require three facts from the user:
+1. **Success metric:** which number shows the change works
+2. **Rollback trigger:** which number forces an immediate turn-off
+3. **Wait time:** how long each step bakes before the next increase
+
+If data hits the rollback trigger, hand off to `own-the-incident` (mitigate first, diagnose second).
 
 ## Time box
 Track the time spent finding the right table, metric or definition. At 15 minutes, STOP and name the owning team or person to ask (from table metadata, code owners, docs), and draft the question for the user to send.

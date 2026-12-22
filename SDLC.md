@@ -1,30 +1,50 @@
-# SDLC skills: AI-assisted development you still comprehend
+# Comprehension-First SDLC: AI-Assisted Development You Still Own
 
-Nine skills, one per recurring situation in the software lifecycle. They share one principle:
+Gate-enforcing skills covering every recurring stage of the software lifecycle—from greenfield kickoff and brownfield onboarding to mid-flight recovery, design, build, review, ramp, and oncall. They share one principle:
 
 > **AI does the work that is cheap to verify. The human keeps the judgment.**
 
-Each skill turns that into enforced gates (STOP points, files that must exist, caps on output), not advice. Existing open-source skills are **linked, not copied**; each skill here only adds the gates on top.
+Each skill turns that into enforced gates (STOP points, required artifacts, output caps), not soft advice. Upstream open-source skills are **linked, not copied**—and only comprehension-first skills are listed here (autonomy/throughput skills that multiply comprehension debt are excluded).
 
 ## How the skills fit across the SDLC
 
-Blue = gate skills in this repo. Grey dashed = upstream open-source skills they pair with.
+Blue = gate skills in this repo. Grey dashed = upstream comprehension-first OSS skills they pair with.
 
 ```mermaid
 flowchart TB
-  subgraph S1["1 · Discover / kickoff"]
+  subgraph S0["0 · Explore / research"]
     direction TB
-    C1["repo-kickoff<br/>read-once (optional)"]
-    O1["research · teach<br/>discernment-nudge"]
+    C0["read-once (optional): cited summaries"]
+    O0["research · discernment-nudge<br/>brainstorming · interview-me"]
   end
+
+  subgraph S1["1 · Entry point (choose your starting state)"]
+    direction LR
+    subgraph G["Greenfield (new repo)"]
+      direction TB
+      C1G["repo-kickoff"]
+      O1G["domain-modeling"]
+    end
+    subgraph B["Brownfield (existing code)"]
+      direction TB
+      C1B["map-before-touch<br/>(Brownfield mode)"]
+      O1B["codebase-design<br/>improve-codebase-architecture"]
+    end
+    subgraph R["Mid-flight wake-up (AI wrote too much)"]
+      direction TB
+      C1R["map-before-touch<br/>(Reclaim mode) · interview-grill"]
+      O1R["quiz-me · wait-what"]
+    end
+  end
+
   subgraph S2["2 · Design"]
     direction TB
     C2["you-go-first: options, ADR<br/>query-not-answer: capacity, QPS"]
-    O2["brainstorming · grill-with-docs<br/>doc-coauthoring"]
+    O2["grill-with-docs · doc-coauthoring"]
   end
   subgraph S3["3 · Build"]
     direction TB
-    C3["spec-first-pr: spec + tests first<br/>agent-builder-pilot (optional, AI)"]
+    C3["spec-first-pr: spec, vertical slices, tests first<br/>agent-builder-pilot (optional, AI features)"]
     O3["test-driven-development · tdd<br/>verification-before-completion<br/>writing-skills · skill-creator"]
   end
   subgraph S4["4 · Review"]
@@ -34,25 +54,31 @@ flowchart TB
   end
   subgraph S5["5 · Release / ramp"]
     direction TB
-    C5["query-not-answer: ramp metrics"]
+    C5["query-not-answer: ramp metrics & guardrails"]
     O5["verification-before-completion"]
   end
   subgraph S6["6 · Operate / oncall"]
     direction TB
     C6["own-the-incident<br/>query-not-answer: logs, KQL"]
-    O6["systematic-debugging<br/>diagnosing-bugs"]
+    O6["systematic-debugging · diagnosing-bugs"]
   end
 
-  S1 --> S2 --> S3 --> S4
+  S0 --> S1
+  G --> S2
+  B --> S2
+  B -.->|"settled design"| S3
+  R -.->|"rewrite with tests"| S3
+  R -.->|"rethink design"| S2
+  S2 --> S3 --> S4
   S4 -->|"changes requested"| S3
   S4 -->|"merged"| S5
-  S5 -->|"regression"| S6
+  S5 -->|"regression / trigger hit"| S6
   S6 -->|"permanent fix"| S3
   S6 -->|"follow-up ADR"| S2
 
   subgraph X["Any stage"]
     direction LR
-    CX["script-it-twice<br/>pilot-seat"]
+    CX["pilot-seat (triage)<br/>script-it-twice"]
     OX["wizard · teach · grill-me · wait-what"]
   end
   subgraph P["Periodic (every few weeks / months)"]
@@ -67,37 +93,40 @@ flowchart TB
 
   classDef custom fill:#eef2ff,stroke:#4f46e5,color:#1e1b4b
   classDef oss fill:#f5f5f4,stroke:#a8a29e,stroke-dasharray:4 3,color:#44403c
-  class C1,C2,C3,C4,C5,C6,CX,CP custom
-  class O1,O2,O3,O4,O5,O6,OX,OP oss
+  class C0,C1G,C1B,C1R,C2,C3,C4,C5,C6,CX,CP custom
+  class O0,O1G,O1B,O1R,O2,O3,O4,O5,O6,OX,OP oss
 ```
 
 ## Stage by stage: what to say, what to expect
 
 | Stage | You say | Skill | What you must do (gate) | You get |
 | :--- | :--- | :--- | :--- | :--- |
-| 1 Kickoff | "New repo for X" / "read this ticket" | [`repo-kickoff`](./skills/repo-kickoff/SKILL.md), [`read-once`](./skills/read-once/SKILL.md) | Write the problem statement; AI checks its cache before re-reading | Glossary, ownership map; cited, saved summary ending in your decisions |
+| 0 Explore | "Read this ticket / doc" | [`read-once`](./skills/read-once/SKILL.md) | AI checks its cache before re-reading | Cited, saved summary ending in 1–3 decisions/asks |
+| 1 Greenfield | "New repo for X" | [`repo-kickoff`](./skills/repo-kickoff/SKILL.md) | Write the problem statement & ownership map | `GLOSSARY.md`, Day-0 ADRs, thin walking skeleton |
+| 1 Brownfield / Reclaim | "Touch module X" / "AI wrote this, help me own it" | [`map-before-touch`](./skills/map-before-touch/SKILL.md) | Freeze edits; explain responsibilities & invariants back | Cited code map, mental-model mismatch check, keep/simplify/rewrite triage |
 | 2 Design | "Should we use A or B?" | [`you-go-first`](./skills/you-go-first/SKILL.md) | Write options, criteria and your pick first | Counter-arguments, assumptions list, ADR with rejected options |
-| 2/5/6 Data | "How many / what's the QPS?" | [`query-not-answer`](./skills/query-not-answer/SKILL.md) | State the expected range first | Query + result + caveats; reusable saved query |
-| 3 Build | "Implement X and open a PR" | [`spec-first-pr`](./skills/spec-first-pr/SKILL.md) | Write goal, non-goals, criteria; approve tests; answer 3 "why"s | Tested change, predicted-vs-actual file diff, PR with your "why" |
+| 2/5/6 Data & Ramp | "What's the QPS?" / "Ready to ramp to 10%?" | [`query-not-answer`](./skills/query-not-answer/SKILL.md) | State expected range; set success metric, rollback trigger & wait time | Verbatim query + result + caveats; reusable saved query |
+| 3 Build | "Implement X and open a PR" | [`spec-first-pr`](./skills/spec-first-pr/SKILL.md) | Write goal/non-goals/criteria; cap blast radius; approve tests; answer 3 "why"s | Vertical-slice diff, predicted-vs-actual files, PR with your "why" |
 | 3 AI features | "Make the agent better" | [`agent-builder-pilot`](./skills/agent-builder-pilot/SKILL.md) | Write rubric and golden cases; label 20+ traces | Changes tied to failing cases; ablation results |
 | 4 Review | "Review this PR" | [`verdict-first-review`](./skills/verdict-first-review/SKILL.md) | Commit to a verdict and top concern first | Your verdict + at most 5 `file:line` comments |
 | 6 Oncall | "Alert firing / deploy broke" | [`own-the-incident`](./skills/own-the-incident/SKILL.md) | Authorize mitigation; give hypothesis; write the RCA | Mitigation options with evidence; verbatim queries; incident log |
-| Any | "Set up / clean up X" (again) | [`script-it-twice`](./skills/script-it-twice/SKILL.md) | Approve the dry-run listing | A saved, documented script |
+| Any | "Should I delegate?" / "Clean up X again" | [`pilot-seat`](./skills/pilot-seat/SKILL.md), [`script-it-twice`](./skills/script-it-twice/SKILL.md) | Classify task; approve dry-run listing | Right ownership level; a saved, documented script |
 | Periodic | "Prep my appraisal" | [`evidence-not-story`](./skills/evidence-not-story/SKILL.md) | Write the narrative yourself | Evidence table with links; claim check; "needs a number" gaps |
 
 ### A feature, end to end
 
-1. **Kickoff:** `read-once` on the ticket, so it is read once, with asks listed at the end.
-2. **Design:** you write options and a pick; `you-go-first` attacks it; `query-not-answer` supplies the QPS; ADR is saved.
-3. **Build:** you write the spec; tests are approved before code; `spec-first-pr` quizzes you before the PR.
-4. **Review:** `verdict-first-review` on your own PR (or a peer's) before merge.
-5. **Ramp:** `query-not-answer` on ramp metrics, against the range you predicted.
-6. **Oncall:** a regression pages you; `own-the-incident` mitigates first, then makes you commit to a hypothesis before any query. The permanent fix loops back to step 3.
-7. **Anywhere:** the second time you run the same setup or query, `script-it-twice` makes it a script.
+1. **Explore (Stage 0):** `read-once` on the ticket/docs so each source is read once, with asks listed at the end.
+2. **Entry point (Stage 1):** `repo-kickoff` for a new repo, or `map-before-touch` before editing unfamiliar code (or reclaiming mid-flight AI code).
+3. **Design (Stage 2):** you write options and a pick; `you-go-first` attacks it; `query-not-answer` supplies the QPS; ADR is saved.
+4. **Build (Stage 3):** you write the spec; oversized diffs split into vertical slices; tests are approved before code; `spec-first-pr` quizzes you before the PR.
+5. **Review (Stage 4):** `verdict-first-review` on your own PR (or a peer's) before merge.
+6. **Ramp (Stage 5):** `query-not-answer` checks ramp metrics against your predicted range, rollback trigger, and bake time.
+7. **Oncall (Stage 6):** a regression pages you; `own-the-incident` mitigates first, then makes you commit to a hypothesis before any query. The permanent fix loops back to Stage 3.
+8. **Anywhere:** the second time you run the same setup or query, `script-it-twice` makes it a script.
 
-## Open-source skills worth using (by stage)
+## Open-source comprehension-first skills (by stage)
 
-The skills in this repo are thin human-in-the-loop gates built to sit *on top of* a much richer open-source ecosystem. Even if you don't use our gates, these upstream skills are worth installing directly:
+The skills in this repo are thin human-in-the-loop gates built to sit *on top of* a richer open-source ecosystem. Only skills that reinforce human mental models, verification, or judgment are listed below:
 
 ### Discover, design & architecture
 | Skill | Repo | What it's great for |
@@ -112,15 +141,12 @@ The skills in this repo are thin human-in-the-loop gates built to sit *on top of
 | [doc-coauthoring](https://github.com/anthropics/skills/tree/main/skills/doc-coauthoring) | anthropics/skills | Structured co-authoring for RFCs, specs, and design docs |
 | [interview-me](https://github.com/addyosmani/agent-skills/tree/main/skills/interview-me) | addyosmani/agent-skills | Unpacking underspecified requirements one question at a time |
 
-### Build, test & ship
+### Build, verify & author skills
 | Skill | Repo | What it's great for |
 | :--- | :--- | :--- |
-| [writing-plans](https://github.com/obra/superpowers/tree/main/skills/writing-plans) / [executing-plans](https://github.com/obra/superpowers/tree/main/skills/executing-plans) | obra/superpowers | Breaking a design into checkable implementation steps |
 | [test-driven-development](https://github.com/obra/superpowers/tree/main/skills/test-driven-development) | obra/superpowers | Strict red-green-refactor TDD loop |
 | [tdd](https://github.com/mattpocock/skills/tree/main/skills/engineering/tdd) | mattpocock/skills | Behavior-first TDD focused on contracts over implementation |
 | [verification-before-completion](https://github.com/obra/superpowers/tree/main/skills/verification-before-completion) | obra/superpowers | Refusing to claim "done" without fresh command output |
-| [webapp-testing](https://github.com/anthropics/skills/tree/main/skills/webapp-testing) | anthropics/skills | Verifying web apps with real browser runs |
-| [using-git-worktrees](https://github.com/obra/superpowers/tree/main/skills/using-git-worktrees) / [finishing-a-development-branch](https://github.com/obra/superpowers/tree/main/skills/finishing-a-development-branch) | obra/superpowers | Isolated branches and clean merge/PR wrap-up |
 | [writing-skills](https://github.com/obra/superpowers/tree/main/skills/writing-skills) | obra/superpowers | TDD and pressure-testing for authoring agent skills |
 | [skill-creator](https://github.com/anthropics/skills/tree/main/skills/skill-creator) | anthropics/skills | Packaging, evaluating, and iterating on skills |
 
@@ -128,7 +154,7 @@ The skills in this repo are thin human-in-the-loop gates built to sit *on top of
 | Skill | Repo | What it's great for |
 | :--- | :--- | :--- |
 | [code-review](https://github.com/mattpocock/skills/tree/main/skills/engineering/code-review) | mattpocock/skills | Structured PR review |
-| [requesting-code-review](https://github.com/obra/superpowers/tree/main/skills/requesting-code-review) / [receiving-code-review](https://github.com/obra/superpowers/tree/main/skills/receiving-code-review) | obra/superpowers | Pre-review prep and responding critically (not blindly) to review comments |
+| [receiving-code-review](https://github.com/obra/superpowers/tree/main/skills/receiving-code-review) | obra/superpowers | Responding critically (not blindly) to review feedback |
 | [systematic-debugging](https://github.com/obra/superpowers/tree/main/skills/systematic-debugging) | obra/superpowers | Disciplined root-cause debugging instead of shotgun patching |
 | [diagnosing-bugs](https://github.com/mattpocock/skills/tree/main/skills/engineering/diagnosing-bugs) | mattpocock/skills | Reproducing and isolating bugs before touching code |
 | [wizard](https://github.com/mattpocock/skills/tree/main/skills/engineering/wizard) | mattpocock/skills | Generating interactive bash wizards for human-only setup/ops steps |

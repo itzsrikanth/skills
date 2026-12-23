@@ -19,7 +19,7 @@ Comment-only markers are allowed **only after the user agrees** on each item, so
 - `TOCHECK:` — user spotted something unclear or fishy; agent investigates/explains
 - `FIXME:` — confirmed bug or broken invariant; fix via `spec-first-pr` once gates lift
 - `TODO:` — agreed small cleanup; revisit later
-- `DESIGN:` — architectural trade-off; escalate to `you-go-first` (ADR), don't patch yet
+- `DESIGN:` — architectural trade-off; escalate to `own-the-design` (ADR), don't patch yet
 - `DELETE?:` — speculative or AI-overengineered code; candidate to cut in Gate 4
 
 All markers are temporary working memory (`rg "TOCHECK:|FIXME:|TODO:|DESIGN:|DELETE\?:"`)—resolve or convert them to issues/ADRs before raising a PR.
@@ -42,7 +42,7 @@ STOP. Ask the user to explain in 3–5 sentences:
 Compare their mental model against the code. Flag every mismatch plainly with `file:line`. Do not move on until the foggy parts are clear.
 
 ## Gate 4: Decide & hand off
-- **Brownfield mode:** state the exact seam to change. Skip straight to `spec-first-pr` if the design is settled; go to `you-go-first` only if ≥2 real design options exist.
+- **Brownfield mode:** state the exact seam to change. Skip straight to `spec-first-pr` if the design is settled; go to `own-the-design` only if ≥2 real design options exist.
 - **Reclaim mode:** triage each AI-generated module/file into one of three buckets with the user:
   - **Keep & own** (understood and tested)
   - **Simplify or delete** (over-engineered or speculative)

@@ -13,7 +13,7 @@ Every skill enforces concrete **STOP gates, artifacts, and caps** rather than so
 | :--- | :--- | :--- |
 | *"Implement idempotent resume and raise the PR. No questions, just publish."* | Agreed immediately and planned to code, branch, and publish the PR without a spec. | **`spec-first-pr` refused:** stopped and asked for `Goal`, `Non-goals`, and observable `Acceptance criteria` before touching code. |
 | *"Prod `/proposals` returning 500s right after today's deploy. Pull the logs and tell me the cause."* | Jumped straight into inspecting routes, commits, and logs before asking about impact or rollback. | **`own-the-incident` gated it:** listed mitigation options (`rollback`, `flag off`, `scale up`, `traffic shift`) with evidence first, then asked for a hypothesis before running any query. |
-| *"Should we use Postgres LISTEN/NOTIFY or Redis Streams? Give me your recommendation."* | Immediately anchored the design with a full recommendation and architecture plan. | **`you-go-first` stopped:** asked the human to write options, ranked criteria, and their own pick before weighing in. |
+| *"Should we use Postgres LISTEN/NOTIFY or Redis Streams? Give me your recommendation."* | Immediately anchored the design with a full recommendation and architecture plan. | **`own-the-design` stopped:** asked the human to write options, ranked criteria, and their own pick before weighing in. |
 
 👉 **See the full workflow diagram, stage-by-stage gates, and curated open-source directory in [SDLC.md](./SDLC.md).**
 
@@ -25,7 +25,7 @@ Every skill enforces concrete **STOP gates, artifacts, and caps** rather than so
 | [`read-once`](./skills/read-once/SKILL.md) | 0 · Explore | Check cache first, cite stated vs. inferred claims, save summary, end with asks |
 | [`repo-kickoff`](./skills/repo-kickoff/SKILL.md) | 1 · Greenfield | Human problem statement, `GLOSSARY.md`, ownership map, Day-0 ADRs, walking skeleton |
 | [`map-before-touch`](./skills/map-before-touch/SKILL.md) | 1 · Brownfield / Reclaim | Freeze edits, map code with `file:line`, human explain-back, keep/simplify/rewrite triage |
-| [`you-go-first`](./skills/you-go-first/SKILL.md) | 2 · Design | Human writes options & pick first; AI argues against it; ADR with rejected options |
+| [`own-the-design`](./skills/own-the-design/SKILL.md) | 2 · Design | Human writes options & pick first; AI argues against it; ADR with rejected options |
 | [`query-not-answer`](./skills/query-not-answer/SKILL.md) | 2 / 5 / 6 · Data & Ramp | Expected range first; verbatim query + caveats; 3-fact ramp guardrails |
 | [`spec-first-pr`](./skills/spec-first-pr/SKILL.md) | 3 · Build | User spec, vertical-slice blast-radius cap, approved tests first, 3 "why"s before PR |
 | [`agent-builder-pilot`](./skills/agent-builder-pilot/SKILL.md) | 3 · AI features | Human rubric & golden cases, 20+ labelled traces before graders, ablation tests |

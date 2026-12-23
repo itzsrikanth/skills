@@ -1,9 +1,9 @@
 ---
-name: you-go-first
+name: own-the-design
 description: Use when designing a system or feature, choosing between approaches or libraries, writing a spec, RFC or ADR, or sizing capacity.
 ---
 
-# You Go First
+# Own the Design
 
 The human states the options and the preferred choice before AI weighs in. Otherwise AI anchors the design.
 

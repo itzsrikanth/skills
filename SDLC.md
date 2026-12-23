@@ -39,7 +39,7 @@ flowchart TB
 
   subgraph S2["2 · Design (optional — skip if settled)"]
     direction TB
-    C2["you-go-first: options, ADR<br/>query-not-answer: capacity, budgets"]
+    C2["own-the-design: options, ADR<br/>query-not-answer: capacity, budgets"]
     O2["grill-with-docs · doc-coauthoring"]
   end
   subgraph S3["3 · Build"]
@@ -107,7 +107,7 @@ flowchart TB
 | 0 Explore | "Read this ticket / doc" | [`read-once`](./skills/read-once/SKILL.md) | AI checks its cache before re-reading | `notes/read-once/<slug>.md` (cited summary + 1–3 asks) |
 | 1 Greenfield | "New repo for X" | [`repo-kickoff`](./skills/repo-kickoff/SKILL.md) | Write the problem statement & ownership map | `GLOSSARY.md`, Day-0 ADRs, thin walking skeleton |
 | 1 Brownfield / Reclaim | "Touch module X" / "AI wrote this, help me own it" | [`map-before-touch`](./skills/map-before-touch/SKILL.md) | Freeze code edits (comment markers ok); explain invariants back | 4-line handoff (`seam`, `invariants`, `markers`, `next stage`) |
-| 2 Design *(optional)* | "Should we use A or B?" | [`you-go-first`](./skills/you-go-first/SKILL.md) | Write options, criteria and your pick first *(skip if settled)* | 1-page ADR with decision + rejected options |
+| 2 Design *(optional)* | "Should we use A or B?" | [`own-the-design`](./skills/own-the-design/SKILL.md) | Write options, criteria and your pick first *(skip if settled)* | 1-page ADR with decision + rejected options |
 | 2/5/6 Data & Ramp | "What's the QPS / bundle budget?" / "Ramp to 10%?" | [`query-not-answer`](./skills/query-not-answer/SKILL.md) | State expected range; set success metric, rollback trigger & wait time | Saved query in `queries/` + result + caveats |
 | 3 Build | "Implement X and open a PR" | [`spec-first-pr`](./skills/spec-first-pr/SKILL.md) | Write goal/non-goals/criteria; cap blast radius; approve tests; 3 "why"s | Vertical-slice diff, test output, PR with your "why" |
 | 3 AI features | "Make the agent better" | [`agent-builder-pilot`](./skills/agent-builder-pilot/SKILL.md) | Write rubric and golden cases; label 20+ traces | `evals/` (`rubric.md`, `golden.jsonl`, `failures.md`, ablation) |
@@ -120,7 +120,7 @@ flowchart TB
 
 1. **Explore (Stage 0):** `read-once` on the ticket/docs so each source is read once, with asks listed at the end.
 2. **Entry point (Stage 1):** `repo-kickoff` for a new repo, or `map-before-touch` before editing unfamiliar code (or reclaiming mid-flight AI code).
-3. **Design (Stage 2):** you write options and a pick; `you-go-first` attacks it; `query-not-answer` supplies the QPS; ADR is saved.
+3. **Design (Stage 2):** you write options and a pick; `own-the-design` attacks it; `query-not-answer` supplies the QPS; ADR is saved.
 4. **Build (Stage 3):** you write the spec; oversized diffs split into vertical slices; tests are approved before code; `spec-first-pr` quizzes you before the PR.
 5. **Review (Stage 4):** `verdict-first-review` on your own PR (or a peer's) before merge.
 6. **Ramp (Stage 5):** `query-not-answer` checks ramp metrics against your predicted range, rollback trigger, and bake time.

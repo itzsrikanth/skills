@@ -17,7 +17,7 @@ Goal (rough bullets are fine):
 Non-goals:
 Acceptance criteria (observable, testable):
 ```
-Do not infer the goal or acceptance criteria from the ticket and carry on. You may ask sharpening questions about what the user wrote. "Implement and publish" never skips this gate.
+Do not infer the goal or acceptance criteria from a ticket and carry on. If the user already explained them in prose in the thread, auto-populate the block strictly from their words, mark any missing field `[still needed]`, and ask them to confirm—never make them re-type answers they already gave. "Implement and publish" never skips this gate.
 
 ## Gate 2: Predict the diff & cap blast radius
 Ask: "Which files will change?" Record the list. If the predicted change crosses ~5–7 files or ~400 lines across unrelated layers, STOP and split it into stackable, independently testable vertical slices before writing tests. After implementation, show predicted vs actual (extra files, missing files) and ask the user to explain every surprise.

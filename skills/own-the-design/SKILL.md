@@ -25,6 +25,8 @@ My preferred choice and why:
 ```
 STOP until the user replies. Do not propose your own options, a recommendation, or a comparison table yet. If the user is stuck, ask 2 framing questions (*"What's the simplest dumb version?"* and *"What failure mode hurts most?"*)—never fill the pick for them.
 
+**No form-filling theater:** Once the user shares their thoughts in prose or answers your framing questions, **auto-populate the Gate 1 block strictly from their words** (adding zero AI options or recommendations), mark any missing field `[still needed]`, and ask them to confirm/edit before moving to Gate 2. Never ask the user to re-type answers they already gave in the thread.
+
 ## Gate 2: AI's turn
 Only now: (a) add options the user missed, (b) argue against the user's pick as strongly as you honestly can, (c) list the assumptions the design depends on, each marked verified or unverified. Then ask the user to say what they changed their mind about, if anything.
 

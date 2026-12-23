@@ -13,8 +13,16 @@ Choose the mode first:
 - **Brownfield mode:** unfamiliar existing code you are about to change.
 - **Reclaim mode:** mid-implementation work where AI wrote code faster than you understood it.
 
-## Gate 1: Freeze edits
-Do not write new features, refactors, or fixes until the map and explain-back pass. Read-only inspection only.
+## Gate 1: Freeze code edits (comment markers only)
+Do not edit executable code, imports, or formatting until the map and explain-back pass.
+Comment-only markers are allowed **only after the user agrees** on each item, so findings don't get lost across files:
+- `TOCHECK:` — user spotted something unclear or fishy; agent investigates/explains
+- `FIXME:` — confirmed bug or broken invariant; fix via `spec-first-pr` once gates lift
+- `TODO:` — agreed small cleanup; revisit later
+- `DESIGN:` — architectural trade-off; escalate to `you-go-first` (ADR), don't patch yet
+- `DELETE?:` — speculative or AI-overengineered code; candidate to cut in Gate 4
+
+All markers are temporary working memory (`rg "TOCHECK:|FIXME:|TODO:|DESIGN:|DELETE\?:"`)—resolve or convert them to issues/ADRs before raising a PR.
 
 ## Gate 2: Map what actually exists
 Trace the target module or recent diff and show:
@@ -41,6 +49,7 @@ Compare their mental model against the code. Flag every mismatch plainly with `f
   - **Rewrite with tests** (core logic the user must own via `spec-first-pr`)
 
 ## Red flags
-- Editing code before Gate 3 is passed
+- Editing executable code before Gate 3 is passed
+- Adding comment markers without the user's agreement, or leaving `TOCHECK:`/`DESIGN:` in a final PR
 - Summarizing a module without `file:line` citations
 - Adding another feature on top of AI-written code the user cannot explain

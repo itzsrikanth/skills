@@ -11,17 +11,19 @@ The human states the options and the preferred choice before AI weighs in. Other
 
 **Reuse (load if installed, otherwise follow the link):** [brainstorming](https://github.com/obra/superpowers/tree/main/skills/brainstorming), [grill-with-docs](https://github.com/mattpocock/skills/tree/main/skills/engineering/grill-with-docs), [doc-coauthoring](https://github.com/anthropics/skills/tree/main/skills/doc-coauthoring).
 
-Keep a `decision-log.md` (or the project's ADR folder) from the first turn.
+Keep a `decision-log.md` in the project workspace (alongside `docs/adr/` if one exists—not in a hidden temp dir) from the first turn.
 
-## Gate 1: The user's draft comes first
-STOP before proposing anything. Ask the user to write:
+## Gate 1: The user's draft comes first (no blank-page friction)
+If a handoff artifact or `DESIGN:` markers list multiple open decisions, show a compact numbered menu with each item's current code state (`file:line`) and any facts/options already captured in the handoff, and tackle **one decision at a time**.
+
+Pre-fill **only** the factual `Problem:` (and echo any options the *user* already noted in the handoff). Leave new options, criteria, and preferred choice blank—rough 30-second bullets are fine:
 ```
-Problem:
-Options (at least 2):
+Problem: <pre-filled from handoff/code if available>
+Options (at least 2): <echo user's prior notes if any; add no AI options yet>
 Criteria (what matters, ranked):
 My preferred choice and why:
 ```
-Do not respond with your own options, a recommendation or a comparison table until this is in. If the user is stuck, ask questions; do not fill the template for them.
+STOP until the user replies. Do not propose your own options, a recommendation, or a comparison table yet. If the user is stuck, ask 2 framing questions (*"What's the simplest dumb version?"* and *"What failure mode hurts most?"*)—never fill the pick for them.
 
 ## Gate 2: AI's turn
 Only now: (a) add options the user missed, (b) argue against the user's pick as strongly as you honestly can, (c) list the assumptions the design depends on, each marked verified or unverified. Then ask the user to say what they changed their mind about, if anything.

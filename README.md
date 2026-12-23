@@ -17,6 +17,14 @@ Every skill enforces concrete **STOP gates, artifacts, and caps** rather than so
 
 👉 **See the full workflow diagram, stage-by-stage gates, and curated open-source directory in [SDLC.md](./SDLC.md).**
 
+## New here? Start with just one skill (`pilot-seat`)
+
+Don't install all 15 skills on Day 1. Start with [`pilot-seat`](./skills/pilot-seat/SKILL.md) as your daily triage switch (`Delegate / Locate / Co-think / Own`) for a week—it works on any ad-hoc task, prototype, or bug fix. Once the habit clicks, add stage skills like `spec-first-pr`, `map-before-touch`, or `own-the-incident` as you need them.
+
+```bash
+npx skills add itzsrikanth/skills --skill pilot-seat
+```
+
 ## Skills in this repo
 
 ### SDLC gates

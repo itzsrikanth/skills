@@ -37,9 +37,9 @@ flowchart TB
     end
   end
 
-  subgraph S2["2 · Design"]
+  subgraph S2["2 · Design (optional — skip if settled)"]
     direction TB
-    C2["you-go-first: options, ADR<br/>query-not-answer: capacity, QPS"]
+    C2["you-go-first: options, ADR<br/>query-not-answer: capacity, budgets"]
     O2["grill-with-docs · doc-coauthoring"]
   end
   subgraph S3["3 · Build"]
@@ -64,9 +64,10 @@ flowchart TB
   end
 
   S0 --> S1
-  G --> S2
-  B --> S2
-  B -.->|"settled design"| S3
+  G -.->|"open design"| S2
+  G -->|"settled design"| S3
+  B -.->|"open design"| S2
+  B -->|"settled design"| S3
   R -.->|"rewrite with tests"| S3
   R -.->|"rethink design"| S2
   S2 --> S3 --> S4
@@ -81,9 +82,9 @@ flowchart TB
     CX["pilot-seat (triage)<br/>script-it-twice"]
     OX["wizard · teach · grill-me · wait-what"]
   end
-  subgraph P["Periodic (every few weeks / months)"]
+  subgraph P["Periodic (reflect, review & share)"]
     direction LR
-    CP["evidence-not-story: appraisal<br/>ai-retro (optional)"]
+    CP["evidence-not-story: appraisal<br/>ai-retro · public-distill (optional)"]
     OP["retro"]
   end
 
@@ -99,19 +100,21 @@ flowchart TB
 
 ## Stage by stage: what to say, what to expect
 
-| Stage | You say | Skill | What you must do (gate) | You get |
+*Artifact rule:* AI drafts the factual scaffold (template, timeline, links, file list) so you never start from a blank page; you write/approve only the judgment parts.
+
+| Stage | You say | Skill | What you must do (gate) | Handoff artifact |
 | :--- | :--- | :--- | :--- | :--- |
-| 0 Explore | "Read this ticket / doc" | [`read-once`](./skills/read-once/SKILL.md) | AI checks its cache before re-reading | Cited, saved summary ending in 1–3 decisions/asks |
+| 0 Explore | "Read this ticket / doc" | [`read-once`](./skills/read-once/SKILL.md) | AI checks its cache before re-reading | `notes/read-once/<slug>.md` (cited summary + 1–3 asks) |
 | 1 Greenfield | "New repo for X" | [`repo-kickoff`](./skills/repo-kickoff/SKILL.md) | Write the problem statement & ownership map | `GLOSSARY.md`, Day-0 ADRs, thin walking skeleton |
-| 1 Brownfield / Reclaim | "Touch module X" / "AI wrote this, help me own it" | [`map-before-touch`](./skills/map-before-touch/SKILL.md) | Freeze edits; explain responsibilities & invariants back | Cited code map, mental-model mismatch check, keep/simplify/rewrite triage |
-| 2 Design | "Should we use A or B?" | [`you-go-first`](./skills/you-go-first/SKILL.md) | Write options, criteria and your pick first | Counter-arguments, assumptions list, ADR with rejected options |
-| 2/5/6 Data & Ramp | "What's the QPS?" / "Ready to ramp to 10%?" | [`query-not-answer`](./skills/query-not-answer/SKILL.md) | State expected range; set success metric, rollback trigger & wait time | Verbatim query + result + caveats; reusable saved query |
-| 3 Build | "Implement X and open a PR" | [`spec-first-pr`](./skills/spec-first-pr/SKILL.md) | Write goal/non-goals/criteria; cap blast radius; approve tests; answer 3 "why"s | Vertical-slice diff, predicted-vs-actual files, PR with your "why" |
-| 3 AI features | "Make the agent better" | [`agent-builder-pilot`](./skills/agent-builder-pilot/SKILL.md) | Write rubric and golden cases; label 20+ traces | Changes tied to failing cases; ablation results |
+| 1 Brownfield / Reclaim | "Touch module X" / "AI wrote this, help me own it" | [`map-before-touch`](./skills/map-before-touch/SKILL.md) | Freeze code edits (comment markers ok); explain invariants back | 4-line handoff (`seam`, `invariants`, `markers`, `next stage`) |
+| 2 Design *(optional)* | "Should we use A or B?" | [`you-go-first`](./skills/you-go-first/SKILL.md) | Write options, criteria and your pick first *(skip if settled)* | 1-page ADR with decision + rejected options |
+| 2/5/6 Data & Ramp | "What's the QPS / bundle budget?" / "Ramp to 10%?" | [`query-not-answer`](./skills/query-not-answer/SKILL.md) | State expected range; set success metric, rollback trigger & wait time | Saved query in `queries/` + result + caveats |
+| 3 Build | "Implement X and open a PR" | [`spec-first-pr`](./skills/spec-first-pr/SKILL.md) | Write goal/non-goals/criteria; cap blast radius; approve tests; 3 "why"s | Vertical-slice diff, test output, PR with your "why" |
+| 3 AI features | "Make the agent better" | [`agent-builder-pilot`](./skills/agent-builder-pilot/SKILL.md) | Write rubric and golden cases; label 20+ traces | `evals/` (`rubric.md`, `golden.jsonl`, `failures.md`, ablation) |
 | 4 Review | "Review this PR" | [`verdict-first-review`](./skills/verdict-first-review/SKILL.md) | Commit to a verdict and top concern first | Your verdict + at most 5 `file:line` comments |
-| 6 Oncall | "Alert firing / deploy broke" | [`own-the-incident`](./skills/own-the-incident/SKILL.md) | Authorize mitigation; give hypothesis; write the RCA | Mitigation options with evidence; verbatim queries; incident log |
-| Any | "Should I delegate?" / "Clean up X again" | [`pilot-seat`](./skills/pilot-seat/SKILL.md), [`script-it-twice`](./skills/script-it-twice/SKILL.md) | Classify task; approve dry-run listing | Right ownership level; a saved, documented script |
-| Periodic | "Prep my appraisal" | [`evidence-not-story`](./skills/evidence-not-story/SKILL.md) | Write the narrative yourself | Evidence table with links; claim check; "needs a number" gaps |
+| 6 Oncall | "Alert firing / deploy broke" | [`own-the-incident`](./skills/own-the-incident/SKILL.md) | Authorize mitigation; give hypothesis; write the RCA | `incident-log.md` + human RCA + alert/test to add |
+| Any | "Should I delegate?" / "Clean up X again" | [`pilot-seat`](./skills/pilot-seat/SKILL.md), [`script-it-twice`](./skills/script-it-twice/SKILL.md) | Classify task; approve dry-run listing | Ownership mode; saved, documented script |
+| Periodic | "Prep appraisal / retro / write post" | [`evidence-not-story`](./skills/evidence-not-story/SKILL.md), [`ai-retro`](./skills/ai-retro/SKILL.md), [`public-distill`](./skills/public-distill/SKILL.md) | Write the narrative yourself; confidentiality gate | Private evidence table; retro report; sanitized post |
 
 ### A feature, end to end
 

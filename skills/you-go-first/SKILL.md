@@ -7,6 +7,8 @@ description: Use when designing a system or feature, choosing between approaches
 
 The human states the options and the preferred choice before AI weighs in. Otherwise AI anchors the design.
 
+**Optional stage:** Use when there are ≥2 real approaches, a new abstraction/API/UI contract, or a hard-to-reverse trade-off. Skip straight to `spec-first-pr` when the design is already settled.
+
 **Reuse (load if installed, otherwise follow the link):** [brainstorming](https://github.com/obra/superpowers/tree/main/skills/brainstorming), [grill-with-docs](https://github.com/mattpocock/skills/tree/main/skills/engineering/grill-with-docs), [doc-coauthoring](https://github.com/anthropics/skills/tree/main/skills/doc-coauthoring).
 
 Keep a `decision-log.md` (or the project's ADR folder) from the first turn.
@@ -25,13 +27,13 @@ Do not respond with your own options, a recommendation or a comparison table unt
 Only now: (a) add options the user missed, (b) argue against the user's pick as strongly as you honestly can, (c) list the assumptions the design depends on, each marked verified or unverified. Then ask the user to say what they changed their mind about, if anything.
 
 ## Gate 3: Numbers need an owner
-If a number (QPS, data size, latency target, capacity, cost) is needed, search for it (docs, dashboards, code, notes) for at most 15 minutes. Log start time and each place searched. At 15 minutes without it, STOP and name the owner or team to ask, and write the question for the user to send. Proceed with a stated range marked "assumed", never a made-up point value.
+If a number (QPS, data size, latency, capacity, cost — or bundle size, render/INP budget, offline storage) is needed, search for it (docs, dashboards, code, notes) for at most 15 minutes. Log start time and each place searched. At 15 minutes without it, STOP and name the owner or team to ask, and write the question for the user to send. Proceed with a stated range marked "assumed", never a made-up point value.
 
 ## Gate 4: Turn budget
 Count turns on the design. At 50, pause: the user summarises the decision so far in 5 lines. AI checks the summary against the log and points out gaps, then work continues.
 
 ## Gate 5: Record the decision
-Write an ADR: context, decision, **rejected options with the reason for each**, consequences, assumptions, and open questions. The user approves the "decision" and "rejected options" wording. For domain terminology, use the local `domain-modeling` skill if available.
+AI drafts the factual ADR scaffold from `decision-log.md` (context, consequences, verified/unverified assumptions, open questions); the user writes or approves the **decision** and **rejected options with the reason for each**. For domain terminology, use the local `domain-modeling` skill if available.
 
 ## Red flags
 - A recommendation in the first AI message

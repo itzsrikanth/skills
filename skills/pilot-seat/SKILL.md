@@ -11,6 +11,8 @@ description: >-
 
 **Core rule:** Delegate when verifying the result is cheap. The human keeps the judgment.
 
+**When to invoke:** Use for ambiguous task triage, ad-hoc work between SDLC stages (prototyping, library exploration, small refactors), or as a single-skill daily default. If you already know the stage (opening a PR, reviewing a diff, oncall incident), invoke that stage skill directly instead.
+
 ## 1. Classify the Task (Ask, Don't Assume)
 
 Before jumping into execution, agree with the user on which bucket the task (or each subtask) belongs to:

@@ -26,10 +26,10 @@ All markers are temporary working memory (`rg "TOCHECK:|FIXME:|TODO:|DESIGN:|DEL
 
 ## Gate 2: Map what actually exists
 Trace the target module or recent diff and show:
-1. **Entry points** (routes, CLI commands, jobs, public functions) with `file:line`
-2. **Data flow & state mutations** (what reads/writes DB, cache, queues, globals)
-3. **External side effects & dependencies** (APIs, files, background tasks)
-4. **Silent invariants** (assumptions the code relies on without enforcing)
+1. **Entry points** (`file:line`): routes, CLI commands, jobs, public functions — or pages/screens, route guards, event handlers, lifecycle hooks
+2. **Data flow & state mutations:** DB, cache, queues, globals — or local/global store, URL/query state, server-cache (React Query/SWR), and re-render/effect triggers
+3. **External side effects & boundaries:** APIs, files, background tasks — or network/optimistic updates, browser storage (`localStorage`/cookies/IndexedDB), timers/listeners and cleanup
+4. **Silent invariants:** unvalidated backend assumptions — or prop/state ordering, SSR/hydration vs. client-only, and auth/session assumptions
 
 Keep the map to one screen. Cite real `file:line` for every claim.
 
@@ -41,12 +41,13 @@ STOP. Ask the user to explain in 3–5 sentences:
 
 Compare their mental model against the code. Flag every mismatch plainly with `file:line`. Do not move on until the foggy parts are clear.
 
-## Gate 4: Decide before touching
-- **Brownfield mode:** state the exact seam you will change and hand off to `you-go-first` (if design is open) or `spec-first-pr` (if design is settled).
+## Gate 4: Decide & hand off
+- **Brownfield mode:** state the exact seam to change. Skip straight to `spec-first-pr` if the design is settled; go to `you-go-first` only if ≥2 real design options exist.
 - **Reclaim mode:** triage each AI-generated module/file into one of three buckets with the user:
   - **Keep & own** (understood and tested)
   - **Simplify or delete** (over-engineered or speculative)
   - **Rewrite with tests** (core logic the user must own via `spec-first-pr`)
+- **Exit handoff:** AI drafts a 4-line summary (`Target seam`, `Core invariants`, `Open markers`, `Next stage`) from the session; the user edits/approves it before starting the next stage.
 
 ## Red flags
 - Editing executable code before Gate 3 is passed

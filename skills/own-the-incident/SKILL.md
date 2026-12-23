@@ -30,7 +30,7 @@ AI pre-populates the factual timeline and linked evidence from `incident-log.md`
 Count turns since the incident started. At about 30 without a confirmed cause, STOP and ask the user to pick: escalate, ask the owning team (name them), or narrow scope. Log the choice.
 
 ## Close
-Ask: "Which alert, test or dashboard would have caught this earlier?" Log the answer. If a command or query was run twice, hand off to `script-it-twice`.
+Ask: "Which alert, test or dashboard would have caught this earlier?" Log the answer. If a command or query was run twice, hand off to `script-it-twice`. If a permanent fix or follow-up ADR is needed, ask: *"Start a fresh session with `/spec-first-pr` (or `/own-the-design`) and `incident-log.md`?"* If confirmed, spawn a sibling session when supported, or print a copy-paste starter prompt with the skill tag and log path.
 
 ## Red flags (all mean: go back to the gate)
 - "Let me just look at the logs first" (Gate 2)

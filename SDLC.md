@@ -100,7 +100,7 @@ flowchart TB
 
 ## Stage by stage: what to say, what to expect
 
-*Artifact rule:* AI drafts the factual scaffold (template, timeline, links, file list) so you never start from a blank page; you write/approve only the judgment parts.
+*Artifact & session handoff rule:* AI drafts the factual scaffold (template, timeline, links, file list) so you never start from a blank page; you write/approve only the judgment parts. After you approve a stage's artifact, the skill asks whether to **start a fresh sibling session** for the next stage—spawning it directly where supported (Antigravity, Copilot Desktop), or printing a copy-paste starter prompt (`/<next-skill>` + artifact path) elsewhere.
 
 | Stage | You say | Skill | What you must do (gate) | Handoff artifact |
 | :--- | :--- | :--- | :--- | :--- |

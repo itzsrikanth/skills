@@ -47,7 +47,7 @@ Compare their mental model against the code. Flag every mismatch plainly with `f
   - **Keep & own** (understood and tested)
   - **Simplify or delete** (over-engineered or speculative)
   - **Rewrite with tests** (core logic the user must own via `spec-first-pr`)
-- **Exit handoff:** AI drafts a 4-line summary (`Target seam`, `Core invariants`, `Open markers`, `Next stage`) from the session; the user edits/approves it before starting the next stage.
+- **Exit handoff:** AI drafts a 4-line summary (`Target seam`, `Core invariants`, `Open markers`, `Next stage`) and saves it to a handoff file once the user approves. Then ask: *"Start a fresh session with `/<next-skill>` and this handoff file?"* If confirmed, spawn a new sibling session when the harness supports it (e.g., Antigravity `conversations`, Copilot Desktop), or print a 3-line copy-paste starter prompt with `/<next-skill>` and the artifact path.
 
 ## Red flags
 - Editing executable code before Gate 3 is passed

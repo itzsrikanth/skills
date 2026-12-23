@@ -31,8 +31,8 @@ Implement the minimum to pass. Run the full relevant test command and paste its 
 ## Gate 5: Three "why" questions before the PR
 Show the diff summary, then ask three "why" questions about it (design choices, a rejected alternative, a failure mode). Ask one at a time. Raise the PR only if the user answers well. If an answer is weak, explain that part and re-ask a variant. Do not open the PR on "skip" without logging "skipped by user" in the PR body.
 
-## Gate 6: PR description
-Ask the user to write the **Why** section. AI may draft **What** (changes, tests, how to verify). Do not write **Why** for them; if they ask, offer questions that help them write it.
+## Gate 6: PR description & fresh-eyes handoff
+Ask the user to write the **Why** section. AI may draft **What** (changes, tests, how to verify). Do not write **Why** for them; if they ask, offer questions that help them write it. After opening the PR, ask: *"Start a fresh session with `/verdict-first-review` on this PR (zero author bias)?"* If confirmed, spawn a sibling session when supported, or print a copy-paste starter prompt with `/verdict-first-review` and the PR link/branch.
 
 ## Red flags
 - Writing code before Gate 1 and 3 are passed

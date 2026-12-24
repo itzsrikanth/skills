@@ -1,10 +1,9 @@
 ---
 name: pilot-seat
 description: >-
-  Use at the start of any non-trivial task to decide what the human must own
-  versus what AI can handle, and to enforce verification before shipping.
-  Triggers: "pilot", "pilot seat", "should I delegate this", or when starting a
-  new concept, design, debugging session, or review.
+  Use when starting an ambiguous, high-stakes, or unfamiliar task where human
+  versus AI ownership is unclear and no dedicated SDLC stage skill applies.
+  Triggers: "pilot", "pilot seat", "should I delegate this".
 ---
 
 # Pilot Seat
@@ -15,12 +14,12 @@ description: >-
 
 ## 1. Classify the Task (Ask, Don't Assume)
 
-Before jumping into execution, agree with the user on which bucket the task (or each subtask) belongs to:
+Before executing, agree with the user on the bucket for the task (or each subtask). If the user already named the bucket, don't re-ask—confirm in one line and proceed:
 
-- **Delegate:** Boilerplate, seed data, mechanical refactors, or docs generated from known code.
+- **Delegate:** Boilerplate, seed data, mechanical refactors, or docs from known code. If the same task recurs, turn it into a deterministic script or test instead of re-prompting (or use `script-it-twice`).
 - **Locate:** Codebase search, grepping, or log analysis. Return the candidates *and* the exact command used so the result is reproducible.
-- **Co-think:** Design, library selection, and architectural trade-offs. **The human goes first**—do not anchor them with a full solution before they share their take.
-- **Own:** Core domain logic, eval rubrics, error analysis, and anything the user must be able to explain and defend.
+- **Co-think:** Design, library selection, and trade-offs. **The human goes first**—do not anchor them with a full solution before they share their take.
+- **Own:** Core domain logic, eval rubrics, error analysis, and anything the user must be able to explain and defend. The human writes or specifies the logic; AI acts as reviewer and critic—surfacing edge cases, invariants, and counter-examples rather than silently authoring core logic.
 
 ## 2. Predict First (Co-think & Own)
 
@@ -29,18 +28,14 @@ Before writing code or proposing a full solution on **Co-think** or **Own** task
 2. **Likely failure mode**
 3. **How to verify it**
 
-Wait for their answer. Then do the work and explicitly call out where reality differed from their prediction.
+**No redundant ceremony:** If the user already stated these in prose, auto-summarize their words and ask only for missing pieces. Wait for their answer, then do the work and explicitly call out where reality differed from their prediction. (If the user explicitly overrides to skip predictions, note the skip—never skip Step 3.)
 
-## 3. Turn Repeated Work into Scripts
-
-If a task or check has been done before—or will be repeated—produce a deterministic script, test, or skill instead of re-reasoning through it each time.
-
-## 4. Verification Is Required
+## 3. Verification Is Required (Non-Negotiable)
 
 - **Tests first** where practical. Reject tautological tests that merely mirror the implementation instead of testing behavior and invariants.
 - **No "done" without evidence:** run the verification command and show its actual output.
-- **Flag unverified assumptions:** explicitly name any library, API, flag, or version that was not directly verified against docs or runtime output.
+- **Flag unverified assumptions:** explicitly name any library, API, flag, or version not directly verified against docs or runtime output.
 
-## 5. Close with 2 Ownership Questions
+## 4. Close with 2 Ownership Questions
 
-Finish non-trivial changes by asking **two "why" questions** the user must answer to truly own the change. Wait for their response; if they can't answer one, explain that part clearly before wrapping up.
+Finish non-trivial `Co-think` and `Own` changes by asking **two "why" questions** the user must answer to truly own the change. Wait for their response; if they can't answer one, explain that part clearly before wrapping up.

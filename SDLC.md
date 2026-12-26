@@ -177,11 +177,14 @@ Learning is well covered by upstream skills—no new learning gate was needed he
 
 ## Why artifacts & gates? (Research)
 
-This workflow is not just preference—empirical evidence shows that long, unmanaged multi-turn sessions degrade both AI accuracy and human judgment:
+This workflow is grounded in peer-reviewed and lab research showing that unguided, long multi-turn AI delegation degrades both human skill formation and model accuracy:
 
-- **Laban et al. (Microsoft / Salesforce Research, 2025), [*LLMs Get Lost in Multi-Turn Conversation*](https://arxiv.org/abs/2505.06120):** Across coding and reasoning tasks, LLM accuracy drops ~39% in multi-turn chats vs. consolidated specs; once a model locks onto a wrong early assumption, unreliability spikes (+112%) and it rarely recovers.
+- **Shen & Tamkin (2026), [*How AI Impacts Skill Formation*](https://arxiv.org/abs/2601.20245):** Randomized experiments show full AI delegation impairs conceptual understanding, code reading, and debugging; only interaction patterns that preserve active cognitive engagement protect learning.
+- **arXiv:2603.14225 (2026), [*"I'm Not Reading All of That": Understanding Software Engineers' Level of Cognitive Engagement with Agentic Coding Assistants*](https://arxiv.org/abs/2603.14225):** Shows human cognitive engagement declines across agentic tasks because current tools lack reflection and verification affordances, creating cognitive debt.
+- **Lee et al. (Microsoft Research & CMU, CHI 2025), [*The Impact of Generative AI on Critical Thinking*](https://doi.org/10.1145/3706598.3713778):** Higher confidence in GenAI correlates with lower cognitive effort and critical thinking; human judgment shifts from creation to verification and stewardship.
+- **Laban et al. (Microsoft / Salesforce Research, 2025), [*LLMs Get Lost in Multi-Turn Conversation*](https://arxiv.org/abs/2505.06120):** Across coding and reasoning tasks, LLM accuracy drops ~39% in multi-turn chats vs. consolidated specs; once a model locks onto a wrong early assumption, unreliability spikes (+112%).
 - **Chroma Research (2025), [*Context Rot*](https://research.trychroma.com/context-rot):** Even on frontier models, accuracy degrades non-uniformly as context length and distractor noise (stale logs, dead-end attempts) accumulate.
-- **Anthropic Engineering (2025), *Effective Context Engineering for AI Agents* & *Effective Harnesses for Long-Running Agents* ([anthropic.com/engineering](https://www.anthropic.com/engineering)):** Recommends tearing down long sessions and handing off structured workspace artifacts (specs, progress logs, git commits) across fresh context windows rather than carrying bloated chat transcripts.
+- **Peter Naur (1985), *Programming as Theory Building* (*Microprocessing and Microprogramming*, 15(5)):** Source code is a lossy snapshot; the real product of programming is the human mental *theory* needed to evolve and debug it.
 
 ## Install
 

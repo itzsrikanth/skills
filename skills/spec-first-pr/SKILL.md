@@ -16,6 +16,7 @@ Context / Target seam: <pre-filled from ADR/handoff if available>
 Goal (rough bullets are fine):
 Non-goals:
 Acceptance criteria (observable, testable):
+Explanation depth (optional — minimal / concise [default] / deep):
 ```
 Do not infer the goal or acceptance criteria from a ticket and carry on. If the user already explained them in prose in the thread, auto-populate the block strictly from their words, mark any missing field `[still needed]`, and ask them to confirm—never make them re-type answers they already gave. "Implement and publish" never skips this gate.
 
@@ -25,8 +26,11 @@ Ask: "Which files will change?" Record the list. If the predicted change crosses
 ## Gate 3: Tests first, then stop
 Write failing tests from the acceptance criteria only. Run them and show the failure output. STOP and wait for the user to approve the tests. Reject and rewrite tests that restate the implementation (mirror the code's branches, assert on mocks that return what the code asked for, or compute the expected value with the same logic).
 
-## Gate 4: Implement and verify
-Implement the minimum to pass. Run the full relevant test command and paste its output. No "done" without it. Name any library, API or version you did not verify.
+## Gate 4: Implement, verify, and walk through
+Implement the minimum to pass. Run the full relevant test command and paste its output. No "done" without it. Name any library, API or version you did not verify. Then explain the implementation at the Gate 1 depth (default `concise`) before Gate 5:
+- **`minimal`:** diff summary + test output only.
+- **`concise` (default):** 1-screen walkthrough of key functions/data flow (`file:line`), non-obvious branches, and trade-offs.
+- **`deep`:** step-by-step trace of each changed file (`file:line`), edge-case handling, and why each non-trivial block is written that way.
 
 ## Gate 5: Three "why" questions before the PR
 Show the diff summary, then ask three "why" questions about it (design choices, a rejected alternative, a failure mode). Ask one at a time. Raise the PR only if the user answers well. If an answer is weak, explain that part and re-ask a variant. Do not open the PR on "skip" without logging "skipped by user" in the PR body.

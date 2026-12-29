@@ -38,3 +38,6 @@ The following skills were authored directly in this repository (building on the 
 
 | Date | Source (Author / Org — Title & Link) | Skill / File Updated | Concrete Idea Adapted |
 | :--- | :--- | :--- | :--- |
+| 2026-12-29 | Addy Osmani — [Comprehension Debt](https://addyosmani.com/blog/comprehension-debt/) | `pilot-seat` / `README.md` | Guarding against comprehension debt when delegating implementation to coding agents |
+| 2026-12-29 | Storey et al. (Univ. of Victoria / Microsoft) — [A Graph-based User Interface in IDEs for Oversight in Vibe Coding](https://arxiv.org/abs/2609.23859) | `pilot-seat` | Persistent mental maps and active comprehension oversight during agentic generation |
+

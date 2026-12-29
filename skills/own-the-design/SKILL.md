@@ -37,9 +37,9 @@ If a number (QPS, data size, latency, capacity, cost — or bundle size, render/
 Count turns on the design. At 50, pause: the user summarises the decision so far in 5 lines. AI checks the summary against the log and points out gaps, then work continues.
 
 ## Gate 5: Record the decision & hand off
-AI drafts the factual ADR scaffold from `decision-log.md` (context, consequences, verified/unverified assumptions, open questions); the user writes or approves the **decision** and **rejected options with the reason for each**. For domain terminology, use the local `domain-modeling` skill if available. Once the ADR is saved, ask: *"Start a fresh session with `/spec-first-pr` and this ADR?"* If confirmed, spawn a sibling session when supported, or print a copy-paste starter prompt with `/spec-first-pr` and the ADR path.
+AI drafts the factual ADR scaffold from `decision-log.md` (context, consequences, verified/unverified assumptions, open questions); the user writes or approves the **decision**, **rejected options with the reason for each**, and **non-negotiable constraints/invariants** that future humans and coding agents must not violate (preventing intent debt). For domain terminology, use the local `domain-modeling` skill if available. Once the ADR is saved, ask: *"Start a fresh session with `/spec-first-pr` and this ADR?"* If confirmed, spawn a sibling session when supported, or print a copy-paste starter prompt with `/spec-first-pr` and the ADR path.
 
 ## Red flags
 - A recommendation in the first AI message
 - A capacity number with no source or "assumed" label
-- An ADR with no rejected options
+- An ADR with no rejected options or no explicit invariants/constraints for future humans and agents

@@ -41,10 +41,13 @@ The design of these skills is grounded in peer-reviewed and lab research—not o
 | Paper | Core Finding | Gate it informs |
 | :--- | :--- | :--- |
 | **Shen & Tamkin (2026)** — [*How AI Impacts Skill Formation*](https://arxiv.org/abs/2601.20245) | Randomized trials show full AI delegation impairs conceptual understanding, code reading, and debugging; only patterns that keep active cognitive engagement preserve skill formation. | `pilot-seat` (`Own` / `Co-think`), `map-before-touch`, `interview-grill` |
+| **Storey (2026)** — [*From Technical Debt to Cognitive and Intent Debt*](https://arxiv.org/abs/2603.22106) & **Tavantzis et al. (2026)** — [*Cognitive Debt in the GenAI Era*](https://arxiv.org/abs/2610.37888) | Software health spans three debts: technical (code), cognitive (shared team understanding), and intent (externalized rationale/constraints); cognitive debt hides behind working code and passing tests. | `own-the-design` (ADR invariants), `spec-first-pr`, `repo-kickoff` |
+| **Pinto (2026)** — [*Do AI-Generated Tests Verify Anything?*](https://arxiv.org/abs/2612.22284) & **Yang et al. (2026)** — [*Did Your Agent Tell You? (FIDA-Bench)*](https://arxiv.org/abs/2612.21511) | Line coverage certifies execution, not verification (100%-covered files kill 0 mutants; up to 30% presence-only assertions), and coding agents omit 42–71% of silent deviations unless explicitly prompted. | `spec-first-pr` (mutation spot-check + deviation disclosure), `verdict-first-review`, `pilot-seat` |
+| **White et al. (ICSE 2027)** — [*Feeling Easier, Working Harder*](https://arxiv.org/abs/2611.12019), **Oertel et al. (2026)** — [*The Comprehension Gap*](https://arxiv.org/abs/2611.24216) & **Chou et al. (2026)** — [*Vibe-GUIDE*](https://arxiv.org/abs/2609.23859) | AI adds +11.2% objective cognitive load while nudging readers to skim AI prose instead of code; persistent structural maps and active code reading protect fault-finding comprehension. | `map-before-touch` (structural graph + code-cited explain-back) |
 | **arXiv:2603.14225 (2026)** — [*"I'm Not Reading All of That": Cognitive Engagement with Agentic Coding Assistants*](https://arxiv.org/abs/2603.14225) | Human cognitive engagement drops across agentic tasks because tools lack reflection and verification affordances, creating cognitive debt. | `spec-first-pr` (vertical slices + 3 "why"s), `verdict-first-review` |
-| **Lee et al. (Microsoft Research & CMU, CHI 2025)** — [*The Impact of Generative AI on Critical Thinking*](https://doi.org/10.1145/3706598.3713778) | Higher confidence in GenAI correlates with reduced critical thinking; human judgment shifts from creation to verification and stewardship. | `own-the-design` (anti-anchoring), `verdict-first-review` |
-| **Laban et al. (Microsoft / Salesforce, 2025)** — [*LLMs Get Lost in Multi-Turn Conversation*](https://arxiv.org/abs/2505.06120) | ~39% average accuracy drop in multi-turn chats vs. consolidated specs; early wrong assumptions spike unreliability (+112%). | Fresh sibling-session handoffs via approved artifacts |
-| **Chroma Research (2025)** — [*Context Rot*](https://research.trychroma.com/context-rot) | Model accuracy degrades non-uniformly as context length and distractor noise accumulate. | Short stage artifacts (`ADR`, `handoff`, `incident-log`) over long transcripts |
+| **Buçinca, Malaya & Gajos (CSCW 2021)** — [*To Trust or to Think*](https://arxiv.org/abs/2102.09692) & **Lee et al. (CHI 2025)** — [*The Impact of Generative AI on Critical Thinking*](https://doi.org/10.1145/3706598.3713778) | Cognitive forcing functions (human commits before seeing AI output) cut overreliance significantly more than passive explanations; higher AI confidence lowers critical thinking. | `own-the-design` (anti-anchoring), `verdict-first-review`, `own-the-incident` |
+| **Barke et al. (OOPSLA 2023)** — [*Grounded Copilot*](https://arxiv.org/abs/2206.15000) & **Sankaranarayanan (L@S 2026)** — [*Mitigating Epistemic Debt*](https://arxiv.org/abs/2602.20206) | Developers alternate between *acceleration* (known path) and *exploration* (uncertain path); causal self-explanation gates prevent epistemic debt before integration. | `pilot-seat` (delegate guardrail + causal ownership questions) |
+| **Laban et al. (2025)** — [*LLMs Get Lost in Multi-Turn Conversation*](https://arxiv.org/abs/2505.06120) & **Chroma Research (2025)** — [*Context Rot*](https://research.trychroma.com/context-rot) | ~39% average accuracy drop in multi-turn chats (+112% unreliability after wrong early turns) and non-uniform degradation as context noise accumulates. | Fresh sibling-session handoffs via short stage artifacts (`ADR`, `handoff`, `incident-log`) |
 | **Peter Naur (1985)** — *Programming as Theory Building* (*Microprocessing & Microprogramming*, 15(5)) | Source code is a lossy snapshot; the real product is the human mental *theory* needed to evolve and debug it. | `repo-kickoff`, `map-before-touch` |
 
 ---
@@ -56,20 +59,20 @@ The design of these skills is grounded in peer-reviewed and lab research—not o
 | :--- | :--- | :--- |
 | [`read-once`](./skills/read-once/SKILL.md) | 0 · Explore | Check cache first, cite stated vs. inferred claims, save summary, end with asks |
 | [`repo-kickoff`](./skills/repo-kickoff/SKILL.md) | 1 · Greenfield | Human problem statement, `GLOSSARY.md`, ownership map, Day-0 ADRs, walking skeleton |
-| [`map-before-touch`](./skills/map-before-touch/SKILL.md) | 1 · Brownfield / Reclaim | Freeze code edits (agreed comment markers ok), `file:line` map, explain-back, triage |
-| [`own-the-design`](./skills/own-the-design/SKILL.md) | 2 · Design *(optional)* | Human writes options & pick first; AI argues against it; ADR with rejected options |
+| [`map-before-touch`](./skills/map-before-touch/SKILL.md) | 1 · Brownfield / Reclaim | Freeze code edits, persistent structural graph + verbatim `file:line` quotes, code-cited explain-back, triage |
+| [`own-the-design`](./skills/own-the-design/SKILL.md) | 2 · Design *(optional)* | Human writes options & pick first; AI argues against it; ADR with rejected options & invariants |
 | [`query-not-answer`](./skills/query-not-answer/SKILL.md) | 2 / 5 / 6 · Data & Ramp | Expected range first; verbatim query + caveats; 3-fact ramp guardrails |
-| [`spec-first-pr`](./skills/spec-first-pr/SKILL.md) | 3 · Build | User spec, vertical-slice blast-radius cap, approved tests first, 3 "why"s before PR |
+| [`spec-first-pr`](./skills/spec-first-pr/SKILL.md) | 3 · Build | User spec, vertical-slice cap, approved tests (no test-weakening), mutation spot-check, deviation disclosure, 3 "why"s |
 | [`agent-builder-pilot`](./skills/agent-builder-pilot/SKILL.md) | 3 · AI features | Human rubric & golden cases, 20+ labelled traces before graders, ablation tests |
-| [`verdict-first-review`](./skills/verdict-first-review/SKILL.md) | 4 · Review | Tests first, human commits to verdict before AI findings, max 5 `file:line` comments |
+| [`verdict-first-review`](./skills/verdict-first-review/SKILL.md) | 4 · Review | Tests + mutation spot-check first, human verdict before AI findings, caller-verified max 5 `file:line` comments |
 | [`own-the-incident`](./skills/own-the-incident/SKILL.md) | 6 · Oncall | Mitigate first, hypothesis before queries, verbatim queries, human-written RCA |
-| [`script-it-twice`](./skills/script-it-twice/SKILL.md) | Any stage | Search precedent; second time becomes a script; dry-run before anything destructive |
+| [`script-it-twice`](./skills/script-it-twice/SKILL.md) | Any stage | Search precedent; 2nd time becomes a script (or deterministic lint/test sensor for repeated agent mistakes); dry-run gate |
 | [`evidence-not-story`](./skills/evidence-not-story/SKILL.md) | Periodic | AI gathers linked evidence only; human writes narrative; private path enforced |
 
 ### Meta, learning & writing
 | Skill | What it does |
 | :--- | :--- |
-| [`pilot-seat`](./skills/pilot-seat/SKILL.md) | Universal front door: classifies tasks (`Delegate / Locate / Co-think / Own`), enforces predict-first & verification |
+| [`pilot-seat`](./skills/pilot-seat/SKILL.md) | Universal front door: classifies tasks (`Delegate / Locate / Co-think / Own`), enforces predict-first, deviation disclosure & causal checks |
 | [`interview-grill`](./skills/interview-grill/SKILL.md) | Converts learnings & implementations from a session into a realistic one-question-at-a-time technical interview |
 | [`ai-retro`](./skills/ai-retro/SKILL.md) | Audits past AI sessions by ownership boundary, surfaces comprehension debt & repetition, renders an HTML report |
 | [`public-distill`](./skills/public-distill/SKILL.md) | Sanitizes proprietary engineering learnings into generic Staff-level architecture posts with a confidentiality gate |

@@ -157,6 +157,7 @@ The skills in this repo are thin human-in-the-loop gates built to sit *on top of
 | Skill | Repo | What it's great for |
 | :--- | :--- | :--- |
 | [code-review](https://github.com/mattpocock/skills/tree/main/skills/engineering/code-review) | mattpocock/skills | Structured PR review |
+| [code-review-and-quality](https://github.com/addyosmani/agent-skills/tree/main/skills/code-review-and-quality) | addyosmani/agent-skills | Multi-axis review with live mutation spot-checks and caller-verified findings |
 | [receiving-code-review](https://github.com/obra/superpowers/tree/main/skills/receiving-code-review) | obra/superpowers | Responding critically (not blindly) to review feedback |
 | [systematic-debugging](https://github.com/obra/superpowers/tree/main/skills/systematic-debugging) | obra/superpowers | Disciplined root-cause debugging instead of shotgun patching |
 | [diagnosing-bugs](https://github.com/mattpocock/skills/tree/main/skills/engineering/diagnosing-bugs) | mattpocock/skills | Reproducing and isolating bugs before touching code |
@@ -177,14 +178,18 @@ Learning is well covered by upstream skills—no new learning gate was needed he
 
 ## Why artifacts & gates? (Research)
 
-This workflow is grounded in peer-reviewed and lab research showing that unguided, long multi-turn AI delegation degrades both human skill formation and model accuracy:
+This workflow is grounded in peer-reviewed and lab research showing that unguided, long multi-turn AI delegation degrades both human skill formation and verification quality:
 
 - **Shen & Tamkin (2026), [*How AI Impacts Skill Formation*](https://arxiv.org/abs/2601.20245):** Randomized experiments show full AI delegation impairs conceptual understanding, code reading, and debugging; only interaction patterns that preserve active cognitive engagement protect learning.
+- **Margaret-Anne Storey (2026), [*From Technical Debt to Cognitive and Intent Debt*](https://arxiv.org/abs/2603.22106) & Tavantzis et al. (2026), [*Cognitive Debt in the GenAI Era*](https://arxiv.org/abs/2610.37888):** Introduces the Triple Debt Model (technical, cognitive, and intent debt) and synthesizes 76 practitioner reports showing cognitive debt hides behind working code and passing tests unless rationale, invariants, and review-sized slices are externalized.
+- **Gustavo Pinto (2026), [*Do AI-Generated Tests Verify Anything?*](https://arxiv.org/abs/2612.22284):** Across 8 agent-assisted industrial repos, line coverage certifies execution rather than verification—files with 100% coverage killed 0 mutants and up to 30% of assertions checked only presence/non-null.
+- **Yang et al. (2026), [*Did Your Agent Tell You? (FIDA-Bench)*](https://arxiv.org/abs/2612.21511):** Across 12+ agents, final messages omitted 42% of deviations on easy tasks and 71% on challenging ones; explicit deviation-disclosure instructions cut omissions by 16–36 percentage points.
+- **White et al. (ICSE 2027), [*Feeling Easier, Working Harder*](https://arxiv.org/abs/2611.12019), Oertel et al. (2026), [*The Comprehension Gap*](https://arxiv.org/abs/2611.24216) & Chou et al. (2026), [*Vibe-GUIDE*](https://arxiv.org/abs/2609.23859):** AI assistance raises objective cognitive load (+11.2%) while nudging readers to read AI summaries instead of code, and slows fault-finding vs. self-written code; persistent structural representations preserve oversight across cumulative changes.
 - **arXiv:2603.14225 (2026), [*"I'm Not Reading All of That": Understanding Software Engineers' Level of Cognitive Engagement with Agentic Coding Assistants*](https://arxiv.org/abs/2603.14225):** Shows human cognitive engagement declines across agentic tasks because current tools lack reflection and verification affordances, creating cognitive debt.
-- **Lee et al. (Microsoft Research & CMU, CHI 2025), [*The Impact of Generative AI on Critical Thinking*](https://doi.org/10.1145/3706598.3713778):** Higher confidence in GenAI correlates with lower cognitive effort and critical thinking; human judgment shifts from creation to verification and stewardship.
-- **Laban et al. (Microsoft / Salesforce Research, 2025), [*LLMs Get Lost in Multi-Turn Conversation*](https://arxiv.org/abs/2505.06120):** Across coding and reasoning tasks, LLM accuracy drops ~39% in multi-turn chats vs. consolidated specs; once a model locks onto a wrong early assumption, unreliability spikes (+112%).
-- **Chroma Research (2025), [*Context Rot*](https://research.trychroma.com/context-rot):** Even on frontier models, accuracy degrades non-uniformly as context length and distractor noise (stale logs, dead-end attempts) accumulate.
-- **Peter Naur (1985), *Programming as Theory Building* (*Microprocessing and Microprogramming*, 15(5)):** Source code is a lossy snapshot; the real product of programming is the human mental *theory* needed to evolve and debug it.
+- **Buçinca, Malaya & Gajos (CSCW 2021), [*To Trust or to Think*](https://arxiv.org/abs/2102.09692) & Lee et al. (CHI 2025), [*The Impact of Generative AI on Critical Thinking*](https://doi.org/10.1145/3706598.3713778):** Cognitive forcing functions (making the human decide before seeing AI suggestions) reduce overreliance far more than passive explanations; higher AI confidence lowers critical thinking.
+- **Barke et al. (OOPSLA 2023), [*Grounded Copilot*](https://arxiv.org/abs/2206.15000) & Sankaranarayanan (L@S 2026), [*Mitigating "Epistemic Debt"*](https://arxiv.org/abs/2602.20206):** Distinguishes *acceleration* (known path) from *exploration* (uncertain path), and shows causal self-explanation gates close the loop on cognitive outsourcing.
+- **Laban et al. (2025), [*LLMs Get Lost in Multi-Turn Conversation*](https://arxiv.org/abs/2505.06120) & Chroma Research (2025), [*Context Rot*](https://research.trychroma.com/context-rot):** ~39% accuracy drop in multi-turn chats (+112% unreliability after wrong early assumptions) and non-uniform degradation as context noise accumulates.
+- **Peter Naur (1985), *Programming as Theory Building* (*Microprocessing & Microprogramming*, 15(5)):** Source code is a lossy snapshot; the real product of programming is the human mental *theory* needed to evolve and debug it.
 
 ## Install
 
